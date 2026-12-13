@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@source "../components";
+@source "../app";
+@source "../lib";
+
+:root {
+  --background: #ffffff;
+  --foreground: #475569;
+  --brand-navy: #062838;
+  --brand-navy-deep: #041b27;
+  --brand-cyan: #0cb8f6;
+  --brand-cyan-dark: #0284c7;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #ffffff;
+  color: #475569;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: #ffffff;
+  color: #475569;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-heading), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+.swiper-pagination-bullet {
+  background: #cbd5e1 !important;
+  opacity: 1 !important;
+  transition: all 0.3s ease !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: #0cb8f6 !important;
+  width: 24px !important;
+  border-radius: 9999px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
