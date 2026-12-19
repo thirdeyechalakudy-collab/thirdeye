@@ -1,5 +1,9 @@
+"use client";
+
+import { useMemo } from "react";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { usePathname } from "next/navigation";
+import SplitText from "@/components/ui/SplitText";
 
 export interface BreadcrumbItem {
   label: string;
@@ -9,65 +13,96 @@ export interface BreadcrumbItem {
 interface PageBreadcrumbProps {
   title: string;
   subtitle?: string;
-  items: BreadcrumbItem[];
+  items?: BreadcrumbItem[];
   image?: string;
+}
+
+function formatSegmentLabel(segment: string): string {
+  return decodeURIComponent(segment)
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
 }
 
 export default function PageBreadcrumb({
   title,
-  subtitle,
   items,
-  image = "/images/11.webp",
 }: PageBreadcrumbProps) {
+  const pathname = usePathname();
+
+  const resolvedItems = useMemo<BreadcrumbItem[]>(() => {
+    if (items && items.length > 0) return items;
+
+    const segments = pathname.split("/").filter(Boolean);
+    const derived: BreadcrumbItem[] = [{ label: "Home", href: "/" }];
+
+    segments.forEach((seg, idx) => {
+      const href = `/${segments.slice(0, idx + 1).join("/")}`;
+      const isLast = idx === segments.length - 1;
+      derived.push({
+        label: isLast ? title : formatSegmentLabel(seg),
+        href: isLast ? undefined : href,
+      });
+    });
+
+    return derived;
+  }, [items, pathname, title]);
+
   return (
-    <section className="relative pt-24 sm:pt-28 pb-10 sm:pb-14 bg-[#041B27] text-white overflow-hidden border-b border-white/10">
-      {/* Blended Background Image */}
-      <div className="absolute inset-0 pointer-events-none">
+    <section className="relative pt-28 sm:pt-36 pb-12 sm:pb-16 lg:pb-20 bg-white text-[#062838] overflow-hidden border-b border-[#E2ECF2]">
+      {/* Right-Aligned Security Camera Watermark PNG */}
+      <div className="pointer-events-none select-none absolute inset-y-0 right-0 w-[85%] sm:w-[62%] lg:w-[50%] flex items-center justify-end overflow-hidden">
         <img
-          src={image}
+          src="/images/cctvbreadcrump.png"
           alt=""
           aria-hidden="true"
-          className="w-full h-full object-cover object-center opacity-28 mix-blend-luminosity scale-[1.03]"
+          className="h-full max-h-[340px] sm:max-h-[420px] w-auto object-contain object-right opacity-45 sm:opacity-65 mix-blend-multiply translate-y-2 sm:translate-y-4"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#041B27]/95 via-[#062838]/85 to-[#041B27]/75" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#041B27] via-transparent to-[#041B27]/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/55 to-transparent sm:via-transparent" />
       </div>
 
+      {/* Left-Aligned Route Trail (Home / Page) + Title Only */}
       <div className="container mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
         <nav
           aria-label="Breadcrumb"
-          className="mb-3 sm:mb-4 flex flex-wrap items-center gap-1.5 text-[10px] sm:text-xs font-medium uppercase tracking-[0.16em] text-white/65"
+          className="mb-3 sm:mb-4 flex flex-nowrap items-center gap-2 overflow-hidden whitespace-nowrap font-mono-tech text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] text-[#64748B]"
         >
-          {items.map((item, idx) => {
-            const isLast = idx === items.length - 1;
+          {resolvedItems.map((item, idx) => {
+            const isLast = idx === resolvedItems.length - 1;
             return (
-              <span key={item.label} className="inline-flex items-center gap-1.5">
-                {idx > 0 && <ChevronRight className="w-3 h-3 text-[#0CB8F6]" />}
+              <span
+                key={`${item.label}-${idx}`}
+                className={
+                  isLast
+                    ? "inline-flex items-center gap-2 min-w-0"
+                    : "inline-flex items-center gap-2 shrink-0"
+                }
+              >
+                {idx > 0 && (
+                  <span aria-hidden="true" className="text-[#CBD5E1] shrink-0">
+                    /
+                  </span>
+                )}
                 {item.href && !isLast ? (
                   <Link
                     href={item.href}
-                    className="hover:text-[#0CB8F6] transition-colors"
+                    className="hover:text-[#0284C7] transition-colors"
                   >
                     {item.label}
                   </Link>
                 ) : (
-                  <span className="text-[#0CB8F6] font-semibold">{item.label}</span>
+                  <span className="text-[#062838] font-semibold truncate line-clamp-1">
+                    {item.label}
+                  </span>
                 )}
               </span>
             );
           })}
         </nav>
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6">
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white leading-[1.15]">
-            {title}
-          </h1>
-          {subtitle && (
-            <p className="max-w-lg text-xs sm:text-sm text-white/75 leading-relaxed md:text-right">
-              {subtitle}
-            </p>
-          )}
-        </div>
+        <h1 className="max-w-2xl text-3xl sm:text-4xl lg:text-[52px] font-semibold tracking-tight text-[#062838] leading-[1.08]">
+          <SplitText text={title} animateOnMount staggerMs={16} />
+        </h1>
       </div>
     </section>
   );

@@ -30,13 +30,18 @@ h2,
 h3,
 h4,
 .font-heading {
-  font-family: var(--font-heading), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .swiper-pagination-bullet {
   background: #cbd5e1 !important;
   opacity: 1 !important;
-  transition: all 0.3s ease !important;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 .swiper-pagination-bullet-active {
@@ -46,9 +51,9 @@ h4,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal-ready {
+  .reveal-ready,
+  .split-char {
     opacity: 1 !important;
     transform: none !important;
-    filter: none !important;
   }
 }

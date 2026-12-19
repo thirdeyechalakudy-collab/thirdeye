@@ -69,7 +69,7 @@ export const SITE_CONFIG = {
   shortName: "THIRD EYE",
   subtitle: "SECURITY SYSTEMS",
   proprietor: "Nirmal Wilson",
-  tagline: "Smart Surveillance, Automated Gates & Solar Solutions in Chalakudy",
+  tagline: "Sales, Installation, Configuration & Service in Chalakudy, Kerala",
   phoneDisplay: "+91 94972 04143",
   phoneLocal: "094972 04143",
   phoneAlt: "+91 75580 74108",
@@ -99,40 +99,42 @@ export const SITE_CONFIG = {
     { name: "Contact Us", href: "/contact" },
   ],
   hero: {
-    eyebrow: "CHALAKUDY • 5.0★ GOOGLE RATED (56+ REVIEWS)",
-    headlineLine1: "Protect Your Space,",
-    headlineLine2: "Automate Your Security.",
+    eyebrow: "CHALAKUDY, KERALA",
+    headlineLine1: "Security Engineered",
+    headlineLine2: "To Never Fail.",
     description:
-      "Precision IP & AI CCTV surveillance, Foxtek motorized gates, smart home automation panels, and rooftop solar installations engineered across Chalakudy & Kerala.",
-    primaryCta: "Get Free Site Survey",
-    secondaryCta: "Explore Services",
-    image: "/images/11.webp",
+      "CCTV surveillance, automated gates, smart curtains, VDP intercoms & solar systems.",
+    primaryCta: "Schedule Site Survey",
+    secondaryCta: "Our Services",
+    image: "/images/try.png",
+    mobileImage: "/images/mobver.png",
+    video: "/video/7.mp4",
     devices: [
       {
         id: "cctv",
         label: "CCTV System",
-        status: "Active • 24/7 HD",
+        status: "IP • AI • Analog • WiFi",
         href: "/services/cctv-systems",
         active: true,
       },
       {
         id: "gate",
-        label: "Auto Gate",
-        status: "Foxtek • Remote",
+        label: "Gate & Barrier",
+        status: "Foxtek • Shutter • Dock",
         href: "/services/automated-gates",
         active: true,
       },
       {
         id: "automation",
-        label: "Home Panels",
-        status: "Online • Smart",
+        label: "Home & VDP",
+        status: "Curtains • Panels • Intercom",
         href: "/services/home-automation",
-        active: false,
+        active: true,
       },
       {
         id: "solar",
-        label: "Solar Power",
-        status: "Generating PV",
+        label: "Solar Energy",
+        status: "PV Panels • Inverters",
         href: "/services/solar-solutions",
         active: true,
       },
@@ -142,32 +144,32 @@ export const SITE_CONFIG = {
     eyebrow: "ABOUT THIRD EYE SECURITY SYSTEMS",
     heading: "Trusted Local Security & Automation Specialists in Chalakudy",
     description:
-      "Led by proprietor Nirmal Wilson from House No. 158, Aryankala Canal Rd Bypass near St. James Hospital, Third Eye Security Systems has protected homes and commercial properties across Chalakudy and nearby areas since November 2023.",
+      "Led by proprietor Nirmal Wilson from House No. 158, Aryankala Canal Rd Bypass near St. James Hospital, Third Eye Security Systems has protected homes, villas, shops, and commercial sites across Chalakudy since November 2023.",
     extendedDescription:
-      "With a 5.0-star average across 56+ verified Google reviews and 56–57 Justdial ratings, our reputation is built on clean concealed wiring, careful blind-spot angle planning, competitive pricing, and clear hands-on walkthroughs after every installation.",
+      "With a 5.0-star average across 56+ verified Google reviews and 56–57 Justdial ratings, our work spans complete sales, installation, configuration, and after-sales service — backed by clean concealed wiring, blind-spot planning, and transparent walkthroughs.",
     image: "/images/1.webp",
     signboardImage: "/images/16.webp",
     stats: [
       { label: "Google Rating", value: "5.0 ★" },
       { label: "Verified Reviews", value: "56+" },
       { label: "Serving Chalakudy", value: "Since 2023" },
-      { label: "Support", value: "Direct & Fast" },
+      { label: "Support Scope", value: "Sales & Service" },
     ],
     valuePoints: [
       {
         title: "Full Blind-Spot Coverage Planning",
         description:
-          "Every site starts with doorway, driveway, gate, and perimeter angle mapping so zero critical zones are left unwatched.",
+          "Every site begins with entry, driveway, perimeter, and interior angle mapping so zero critical zones are left unmonitored.",
       },
       {
         title: "Clean Cabling & Weatherproof Hardware",
         description:
-          "Neat conduit routing, junction boxes, and split-screen monitor/mobile setups built to withstand Kerala monsoons.",
+          "Neat conduit routing, armored outdoor gate cabling, and multi-screen monitor/mobile setups built for Kerala monsoons.",
       },
       {
-        title: "Clear Customer Walkthroughs",
+        title: "Sales, Configuration & Support",
         description:
-          "Nirmal Wilson and team explain playback, remote phone viewing, and automated gate remotes clearly before handover.",
+          "End-to-end delivery from hardware selection and configuration to hands-on training and reliable local maintenance.",
       },
     ],
   },
@@ -175,35 +177,35 @@ export const SITE_CONFIG = {
     eyebrow: "WHY CHOOSE THIRD EYE",
     heading: "Engineered for Reliability, Clarity & Peace of Mind",
     description:
-      "Discover why homeowners and commercial establishments across Chalakudy trust Third Eye Security Systems with 5.0-star consistency.",
+      "Discover why homeowners and commercial establishments across Chalakudy rely on Third Eye Security Systems.",
     image: "/images/12.webp",
     benefits: [
       {
         id: "benefit-1",
         title: "5.0★ Chalakudy Reputation",
         description:
-          "Consistently top-rated across 56+ verified Google Maps and Justdial customer reviews for punctuality and quality.",
+          "Top-rated across 56+ verified Google Maps and Justdial reviews for punctuality, neat wiring, and attentive support.",
         iconName: "ShieldCheck",
       },
       {
         id: "benefit-2",
         title: "Complete Multi-System Expertise",
         description:
-          "Single-team execution across CCTV surveillance, Foxtek automated gates, video door phones, smart panels, and solar PV.",
+          "Single-team execution across CCTV surveillance, Foxtek automated gates, shutters, boom barriers, curtains, VDP & solar PV.",
         iconName: "Cpu",
       },
       {
         id: "benefit-3",
         title: "Honest Recommendations & Pricing",
         description:
-          "Practical camera counts and budget-friendly packages tailored to your exact residential or commercial layout.",
+          "Practical hardware recommendations and transparent fixed-scope quotes tailored to your property layout and budget.",
         iconName: "Sliders",
       },
       {
         id: "benefit-4",
-        title: "Prompt Local Support",
+        title: "Prompt Service & Maintenance",
         description:
-          "Reach proprietor Nirmal Wilson directly via phone or WhatsApp (+91 94972 04143) 7 days a week for service and maintenance.",
+          "Reach proprietor Nirmal Wilson directly via phone or WhatsApp (+91 94972 04143) 7 days a week.",
         iconName: "Headphones",
       },
     ] as WhyChooseBenefit[],
@@ -211,19 +213,26 @@ export const SITE_CONFIG = {
   services: [
     {
       slug: "cctv-systems",
-      title: "CCTV & Surveillance Systems",
-      badge: "Core Service",
-      tagline: "Indoor & outdoor HD surveillance with blind-spot planning and mobile live view.",
+      title: "CCTV System Service",
+      badge: "01 // SURVEILLANCE",
+      tagline:
+        "Sales, installation, configuration & service for IP, AI, Analog HD & WiFi cameras.",
       description:
-        "Complete residential and commercial camera setups including IP, AI, Analog HD, and WiFi cameras, multi-camera split-screen monitor/TV feeds, and encrypted smartphone remote access.",
+        "Complete residential and commercial surveillance covering IP PoE networks, smart AI human/vehicle cameras, cost-effective Analog DVR systems, and 360° WiFi cameras with split-screen TV and mobile live view.",
       iconName: "Camera",
       image: "/images/12.webp",
-      highlights: ["IP Cameras", "AI Cameras", "Analog Cameras", "WiFi Cameras"],
+      highlights: [
+        "IP Cameras",
+        "AI Cameras",
+        "Analog Cameras",
+        "WiFi Camera",
+      ],
       innerServices: [
         {
           slug: "ip-cameras",
           title: "IP Cameras",
-          tagline: "Ultra-sharp 4K Power-over-Ethernet (PoE) network surveillance for homes & businesses.",
+          tagline:
+            "Ultra-sharp 4K Power-over-Ethernet (PoE) network surveillance for homes & businesses.",
           description:
             "Enterprise-grade IP bullet and dome cameras wired over structured Cat6 cabling to a central NVR. Delivers crystal-clear license plate capture, wide dynamic range, and effortless scalability.",
           image: "/images/10.webp",
@@ -244,7 +253,8 @@ export const SITE_CONFIG = {
         {
           slug: "ai-cameras",
           title: "AI Cameras",
-          tagline: "Intelligent human & vehicle detection with zero false motion alerts.",
+          tagline:
+            "Intelligent human & vehicle detection with minimal false motion alerts.",
           description:
             "Next-generation AI surveillance cameras featuring smart perimeter intrusion rules, color night vision, active deterrence alerts, and instant mobile notifications tuned specifically to people and vehicles.",
           image: "/images/19.webp",
@@ -265,7 +275,8 @@ export const SITE_CONFIG = {
         {
           slug: "analog-cameras",
           title: "Analog Cameras",
-          tagline: "Reliable, budget-friendly Turbo HD CCTV with multi-camera split-screen TV viewing.",
+          tagline:
+            "Reliable, budget-friendly Turbo HD CCTV with multi-camera split-screen TV viewing.",
           description:
             "Cost-effective Full HD coaxial DVR systems with durable indoor domes and outdoor weatherproof bullets, ideal for dependable 24/7 recording and instant HDMI monitoring on living room or office TVs.",
           image: "/images/12.webp",
@@ -285,10 +296,11 @@ export const SITE_CONFIG = {
         },
         {
           slug: "wifi-cameras",
-          title: "WiFi Cameras",
-          tagline: "Wireless pan-tilt coverage with instant installation and minimal cabling.",
+          title: "WiFi Camera",
+          tagline:
+            "Wireless 360° pan-tilt coverage with instant setup and minimal cabling.",
           description:
-            "Smart wireless indoor and porch WiFi cameras featuring 360-degree pan-tilt tracking, two-way voice intercom, microSD + cloud recording options, and zero messy wall drilling.",
+            "Smart wireless indoor and porch WiFi cameras featuring 360-degree pan-tilt tracking, two-way voice intercom, microSD + cloud recording options, and clean wall mounting.",
           image: "/images/35.webp",
           features: [
             "355° horizontal pan & tilt coverage controlled directly from your phone",
@@ -308,244 +320,272 @@ export const SITE_CONFIG = {
     },
     {
       slug: "automated-gates",
-      title: "Automated Gate Systems",
-      badge: "Foxtek Partner",
-      tagline: "Heavy-duty motorized sliding & swing gates with smooth remote control.",
+      title: "Gate, Shutter, Barrier & Dock Automation",
+      badge: "02 // ENTRANCE & INDUSTRIAL",
+      tagline:
+        "Sales, installation, configuration & service for Automatic Gates (Foxtek), Shutters, Boom Barriers & Loading Dock Equipment.",
       description:
-        "Complete residential and villa gate automation powered by trusted Foxtek (foxtek.uk) motors, dual curved swing drives, safety photocell sensors, and battery backup.",
+        "Heavy-duty entrance and commercial access automation engineered for residential driveways, showrooms, apartments, and logistics hubs — featuring Foxtek FX RM180 & FX 230K gate motors, rolling shutters, boom barriers, and loading dock hardware.",
       iconName: "DoorOpen",
       image: "/images/39.webp",
-      highlights: ["Motorized Sliding Gates", "Automated Swing Gates", "Foxtek Motors", "Safety Sensors"],
+      highlights: [
+        "Automatic Gate",
+        "Automatic Shutter",
+        "Boom Barrier",
+        "Loading Dock Equipment",
+      ],
       innerServices: [
         {
           slug: "sliding-gates",
-          title: "Motorized Sliding Gates",
-          tagline: "Smooth rack-and-pinion automated sliding motors for residential driveways.",
+          title: "Automatic Gate (Sliding & Foxtek FX RM180 / FX 230K)",
+          tagline:
+            "Motorized sliding & swing gate openers built for iron, steel & wooden gates up to 1000kg.",
           description:
-            "Quiet, high-torque rack-driven gate automation designed for straight and telescopic driveway gates with soft start/stop braking and manual key release during power outages.",
+            "Supply, precision track installation, and configuration of Foxtek UK automatic sliding and swing gate openers (including FX RM180 roller-type motors up to 1000kg and FX 230K 24V DC worm-gear drives), complete with 50m remotes, photocells, and manual key release.",
           image: "/images/6.webp",
           features: [
-            "Precision soft-start and soft-stop prevents gate slam",
-            "Long-range wireless handheld remotes + indoor push switch",
-            "Obstacle detection & infrared safety beam protection",
-            "Emergency manual clutch key release anytime power drops",
+            "Supports Foxtek FX RM180 roller swing openers (1000kg max, 300mm unevenness tolerance)",
+            "Supports Foxtek FX 230K 24V DC electromechanical swing drives with soft slowdown",
+            "Straight rack-driven sliding motors with rolling-code remotes & flashing beacons",
+            "Optional battery backup & emergency manual key release on power outages",
           ],
-          idealFor: ["Straight Boundary Gates", "Villa Driveways", "Compact Frontage Plots", "Commercial Entrances"],
+          idealFor: ["Independent Villas", "Dual-Leaf & Sliding Gates", "Curved Floor Tracks", "Commercial Entrances"],
           specs: [
-            { label: "Gate Weight", value: "400 kg – 1200 kg Rated" },
-            { label: "Control", value: "Rolling-Code Remote Keyfobs" },
-            { label: "Safety", value: "Photocell Obstacle Beam" },
-            { label: "Backup", value: "Optional Battery / Inverter Support" },
+            { label: "Featured Models", value: "Foxtek FX RM180 & FX 230K" },
+            { label: "Power Supply", value: "230V AC / 24V DC Drive" },
+            { label: "Remote Range", value: "Up to 50m Wireless Support" },
+            { label: "Safety", value: "Photocell + Slowdown + Manual Key" },
           ],
         },
         {
-          slug: "swing-gates",
-          title: "Automated Swing Gates",
-          tagline: "Single and double-leaf motorized swing drives including curved floor tracks.",
+          slug: "automatic-shutter",
+          title: "Automatic Rolling Shutter",
+          tagline:
+            "Motorized tubular & heavy-duty side-motor shutters for shops, garages & warehouses.",
           description:
-            "Custom-aligned dual swing gate actuators and curved-track floor drives engineered for traditional and modern Kerala residential pillars without altering gate aesthetics.",
+            "Smooth remote-controlled and push-button motorized rolling shutters eliminating heavy manual lifting for residential garages, retail showrooms, and commercial shutters.",
+          image: "/images/1.jpeg",
+          features: [
+            "High-torque tubular and chain-hoist shutter operators with mechanical limit stops",
+            "Handheld wireless remote + key-switch wall station operation",
+            "Manual chain/crank bypass during extended utility outages",
+            "End-to-end retrofitting onto new or existing galvanized rolling shutters",
+          ],
+          idealFor: ["Home Garages", "Retail Showrooms", "Godowns & Shops", "Commercial Bays"],
+          specs: [
+            { label: "Drive Type", value: "Tubular / Central / Side Chain Motor" },
+            { label: "Control", value: "Remote Keyfob & Wall Switch" },
+            { label: "Override", value: "Manual Crank / Chain Release" },
+            { label: "Service", value: "Sales, Install & Balancing" },
+          ],
+        },
+        {
+          slug: "boom-barrier",
+          title: "Boom Barrier & Vehicle Access",
+          tagline:
+            "Automated RFID, remote & push-button boom barriers for apartments & gated complexes.",
+          description:
+            "Fast, reliable vehicle entry boom barriers with reflective LED arms, loop detector safety, RFID windshield tag integration, and security cabin trigger switches.",
           image: "/images/39.webp",
           features: [
-            "Handles single-leaf or dual-leaf symmetrical villa gates",
-            "Clean floor track / pillar bracket mounting with concealed conduit",
-            "Auto-close timer options and pedestrian half-open mode",
-            "Weather-sealed motor housings built for year-round outdoor life",
+            "Rapid 1.5s–3s boom open/close speeds suited for high-traffic entries",
+            "Compatible with RFID readers, biometric access, and guard push buttons",
+            "Anti-crush loop sensor / photocell prevents lowering onto vehicles",
+            "Complete concrete base mounting, wiring & configuration included",
           ],
-          idealFor: ["Dual-Leaf Villa Gates", "Curved Track Driveways", "Architectural Entrances", "Luxury Homes"],
+          idealFor: ["Apartments & Townships", "Hospitals & Campuses", "Commercial Parking", "Factories"],
           specs: [
-            { label: "Leaf Configuration", value: "Single or Dual Swing" },
-            { label: "Motor Type", value: "Electromechanical / Wheel Drive" },
-            { label: "Finish", value: "Weather-Sealed Aluminum Alloy" },
-            { label: "Auto Close", value: "Configurable Timer" },
+            { label: "Boom Length", value: "3m – 6m Telescopic Aluminum" },
+            { label: "Safety", value: "Vehicle Loop Detector + Photocell" },
+            { label: "Triggers", value: "RFID / Remote / Guard Switch" },
+            { label: "Visibility", value: "Reflective Strip & LED Boom" },
           ],
         },
         {
-          slug: "foxtek-gate-automation",
-          title: "Foxtek Remote Gate Motors",
-          tagline: "Official Foxtek (foxtek.uk) gate automation supply, calibration & service in Chalakudy.",
+          slug: "loading-dock-equipment",
+          title: "Loading Dock Equipment",
+          tagline:
+            "Industrial dock levelers, dock shelters, bumper guards & high-speed bay systems.",
           description:
-            "Supply and expert installation of genuine Foxtek remote-operated gate motors backed by Third Eye Security Systems' prompt after-sales tuning and spare parts support.",
-          image: "/images/6.webp",
+            "Commercial sales, heavy-duty site installation, and preventive servicing of warehouse loading dock equipment built for safe, efficient logistics operations across Kerala.",
+          image: "/images/2.jpeg",
           features: [
-            "Authentic Foxtek UK motor hardware calibrated to gate weight",
-            "High-security rolling-code remote pairing",
-            "Smooth low-noise gearbox engineered for daily family cycles",
-            "Local troubleshooting and periodic lubrication service in Chalakudy",
+            "Hydraulic dock levelers and heavy-duty rubber dock bumpers",
+            "Dock shelters/seals and sectional industrial overhead bay automation",
+            "Synchronized safety interlocks with warning lights and wheel chocks",
+            "Routine hydraulic & mechanical inspection contracts available",
           ],
-          idealFor: ["Foxtek Gate Upgrades", "New Residential Gates", "Heavy Metal & Wood Gates"],
+          idealFor: ["Logistics Warehouses", "Cold Storage Bays", "Manufacturing Plants", "Distribution Centers"],
           specs: [
-            { label: "Motor Brand", value: "Foxtek (foxtek.uk)" },
-            { label: "Remotes", value: "Multi-User Rolling Code" },
-            { label: "Operation", value: "Remote / Push Button / App Ready" },
-            { label: "Service", value: "Local Chalakudy Support" },
-          ],
-        },
-        {
-          slug: "gate-access-control",
-          title: "Gate Access & Safety Sensors",
-          tagline: "Pair your automated gate with video door intercoms, keypad entry & CCTV.",
-          description:
-            "Integrate your driveway motor with Panasonic video door phones, gate release switches, warning flasher lamps, and security cameras for complete visitor verification before opening.",
-          image: "/images/36.webp",
-          features: [
-            "Verify visitors on indoor color video screen before opening the gate",
-            "Infrared beam safety prevents accidental closing on vehicles or pets",
-            "Dedicated gate-view CCTV camera linkage",
-            "Indoor release switch for instant delivery/guest access",
-          ],
-          idealFor: ["Gated Homes", "Independent Villas", "Clinics & Private Offices"],
-          specs: [
-            { label: "Safety Beam", value: "Dual-Alignment IR Photocell" },
-            { label: "Intercom Link", value: "Dry-Contact Gate Release" },
-            { label: "Visuals", value: "Dedicated Gate Camera Ready" },
-            { label: "Wiring", value: "Underground Armored PVC Conduit" },
+            { label: "Equipment", value: "Dock Levelers, Shelters & Bumpers" },
+            { label: "Operation", value: "Electro-Hydraulic Control Box" },
+            { label: "Safety", value: "Toe Guards & Interlock Beacons" },
+            { label: "Support", value: "Install, Configuration & Service" },
           ],
         },
       ],
     },
     {
       slug: "home-automation",
-      title: "Home Automation & Smart Access",
-      badge: "Smart Living",
-      tagline: "Touch control panels, Panasonic video door phones, biometrics & EPABX.",
+      title: "Home Automation, Curtains & VDP",
+      badge: "03 // SMART INTERIORS",
+      tagline:
+        "Home automation panels, automatic curtains, Video Intercom Systems (VDP), biometrics & structured networking.",
       description:
-        "Intuitive residential smart control panels, Panasonic VL-MV71 video door intercoms, biometric time-attendance units, and clean structured network racks.",
+        "Elevate modern living with motorized automatic curtains, sleek capacitive touch control panels, Panasonic Video Intercom Systems (VDP), biometric time-attendance, and enterprise server racks.",
       iconName: "Cpu",
       image: "/images/37.webp",
-      highlights: ["Smart Panels", "Video Door Phones", "Biometric Attendance", "EPABX & Networking"],
+      highlights: [
+        "Home Automation",
+        "Automatic Curtains",
+        "Video Intercom (VDP)",
+        "EPABX & Networking",
+      ],
       innerServices: [
         {
           slug: "smart-panels",
-          title: "Smart Home Control Panels",
-          tagline: "Sleek wall-mounted touch panels & alert controls tailored for modern interiors.",
+          title: "Home Automation Panels",
+          tagline:
+            "Capacitive touch switchboards, scene automation & remote home control.",
           description:
-            "Minimalist touch interfaces and smart automation controllers allowing effortless management of lighting zones, emergency alerts, access panels, and integrated home security.",
+            "Minimalist touch panels and smart controllers enabling one-tap scene management, lighting scheduling, climate control, and security integration across villas and clinics.",
           image: "/images/37.webp",
           features: [
-            "Clean backlit glass/modular touch wall panels matching switchboards",
-            "One-tap emergency call, scene control, and security integration",
-            "Designed cleanly for new builds as well as retrofit homes",
-            "Clear operational training provided for every family member",
+            "Clean backlit modular glass touch panels matching interiors",
+            "Smartphone app scheduling, scene triggers & nurse/emergency call buttons",
+            "Compatible with new construction as well as retrofit switchboxes",
+            "Full app pairing, configuration, and family walkthroughs included",
           ],
           idealFor: ["Modern Villas", "Smart Apartments", "Clinics & Care Suites"],
           specs: [
-            { label: "Interface", value: "Capacitive Backlit Touch" },
+            { label: "Interface", value: "Capacitive Backlit Touch + App" },
             { label: "Mounting", value: "Flush Modular Wall Box" },
-            { label: "Integration", value: "Lights / Alerts / Access" },
-            { label: "Operation", value: "Local Touch + Remote Ready" },
+            { label: "Integration", value: "Lights / Curtains / Security" },
+            { label: "Support", value: "Full Config & Service" },
+          ],
+        },
+        {
+          slug: "automatic-curtains",
+          title: "Automatic Curtains & Motorized Drapes",
+          tagline:
+            "Whisper-quiet motorized curtain tracks controlled by remote, wall touch or phone.",
+          description:
+            "Supply, concealed track mounting, and smart programming for motorized residential and hospitality curtains — featuring gentle hand-touch pull activation and sunrise/sunset automation schedules.",
+          image: "/images/38.webp",
+          features: [
+            "Whisper-quiet brushless AC/DC curtain tracks up to wide living spans",
+            "Touch-motion start: gently pull the fabric and the motor glides smoothly",
+            "Syncs with RF remotes, wall touch panels, and smart voice assistants",
+            "Custom bracket fabrication, fabric fitting coordination & configuration",
+          ],
+          idealFor: ["Double-Height Living Rooms", "Master Bedrooms", "Home Theatres", "Boutique Hotels"],
+          specs: [
+            { label: "Track Styles", value: "Straight / L-Curve / Double Layer" },
+            { label: "Control", value: "Remote / Touch Panel / WiFi App" },
+            { label: "Noise Level", value: "< 35 dB Whisper Drive" },
+            { label: "Power Cut", value: "Manual Smooth Clutch Glide" },
           ],
         },
         {
           slug: "video-door-phones",
-          title: "Video Door Phones",
-          tagline: "Panasonic & HD video door intercoms showing crisp gate views indoors.",
+          title: "Video Intercom System (VDP)",
+          tagline:
+            "Panasonic & IP Video Door Phones with indoor color monitors and gate unlock.",
           description:
-            "Answer your main gate safely from inside with crisp color TFT screens (such as Panasonic VL-MV71), wide-angle night camera doorbells, two-way audio, and electronic lock release.",
+            "Verify every gate visitor safely from inside with crisp indoor color monitors (including Panasonic VL-MV71), wide-angle outdoor night cameras, hands-free two-way intercom, and electric gate/door release.",
           image: "/images/36.webp",
           features: [
-            "High-clarity indoor monitor displays driveway & gate visitors instantly",
-            "Hands-free TALK / OFF buttons plus optional electronic lock unlock",
-            "Weather-resistant outdoor call station with built-in LED night vision",
-            "Snapshot / call history logging when you are away",
+            "Crystal-clear indoor LCD displays gate & driveway feed instantaneously",
+            "Tactile TALK / OFF buttons plus multi-screen indoor intercom extensions",
+            "Weather-resistant outdoor call station with built-in night LEDs",
+            "Direct dry-contact wiring to Foxtek gates and electromagnetic locks",
           ],
-          idealFor: ["Compound Wall Gates", "Duplex Homes", "Offices & Reception Desks"],
+          idealFor: ["Compound Wall Gates", "Duplex Villas", "Offices & Reception Desks"],
           specs: [
-            { label: "Featured Unit", value: "Panasonic VL-MV71 & Equivalent" },
-            { label: "Audio", value: "Hands-Free Intercom" },
-            { label: "Door Release", value: "Electric Strike / Gate Relay" },
-            { label: "Outdoor Camera", value: "Weatherproof Night Vision" },
-          ],
-        },
-        {
-          slug: "biometric-systems",
-          title: "Biometric Time & Attendance",
-          tagline: "Fingerprint, RFID & face-recognition attendance and door access systems.",
-          description:
-            "Dependable biometric attendance terminals and magnetic door locks for Chalakudy businesses, schools, shops, and clinics needing accurate staff shift logs.",
-          image: "/images/34.webp",
-          features: [
-            "Fast fingerprint, RFID card, and face verification options",
-            "EM lock access control for glass, wood, and aluminum doors",
-            "USB or LAN attendance log export for effortless payroll tracking",
-            "Backup battery support prevents missed logs during power cuts",
-          ],
-          idealFor: ["Offices & Clinics", "Institutions & Coaching Centers", "Showrooms & Warehouses"],
-          specs: [
-            { label: "Authentication", value: "Fingerprint / RFID / Face" },
-            { label: "Door Hardware", value: "600 lbs Magnetic EM Lock" },
-            { label: "Data Export", value: "LAN / USB Excel Reports" },
-            { label: "Users", value: "Up to 3,000 Templates" },
+            { label: "Featured Unit", value: "Panasonic VL-MV71 & IP VDP" },
+            { label: "Audio", value: "Hands-Free Two-Way Intercom" },
+            { label: "Unlock", value: "Gate Motor / Door Strike Relay" },
+            { label: "Cabling", value: "Concealed Underground Conduit" },
           ],
         },
         {
           slug: "epabx-networking",
-          title: "EPABX & Structured Networking",
-          tagline: "Clean server racks, UniFi WiFi coverage & multi-extension office intercoms.",
+          title: "Biometric Access, EPABX & Networking",
+          tagline:
+            "Clean server racks, UniFi WiFi, attendance biometrics & office intercom systems.",
           description:
-            "Professional floor-to-floor WiFi access points, neatly dressed Cat6 patch panels, APC UPS rack protection, and EPABX intercom systems for seamless communication.",
+            "Structured Cat6/fiber rack dressing, whole-home/office UniFi mesh WiFi, fingerprint/face attendance systems, and multi-extension EPABX wiring protected by rack UPS.",
           image: "/images/34.webp",
           features: [
-            "Structured rack dressing with labeled fiber & Cat6 patch cords",
-            "Multi-floor mesh WiFi coverage for large homes and workplaces",
-            "Reliable EPABX intercom extensions between rooms, gates, and desks",
-            "Dedicated UPS surge protection keeps NVR & internet online",
+            "Labeled patch panels, UniFi controllers, and APC UPS rack backup",
+            "Biometric fingerprint/RFID/face terminals with 600 lb EM door locks",
+            "Multi-extension EPABX intercom communication across floors",
+            "Scheduled audits and hardware configuration support",
           ],
-          idealFor: ["Multi-Storey Homes", "Offices & Hospitals", "IT & Commercial Buildings"],
+          idealFor: ["Multi-Storey Homes", "Offices & Hospitals", "Retail & Warehouses"],
           specs: [
-            { label: "Cabling", value: "Cat6 / Armored Fiber Backbone" },
-            { label: "Rack Grade", value: "Wall / Floor Lockable Racks" },
-            { label: "WiFi", value: "Enterprise Ceiling APs (UniFi)" },
-            { label: "Power", value: "Managed UPS Protection" },
+            { label: "Backbone", value: "Cat6 / Armored Fiber Patching" },
+            { label: "Biometrics", value: "Fingerprint / RFID / Face" },
+            { label: "WiFi", value: "Enterprise UniFi Access Points" },
+            { label: "Power", value: "Dedicated Rack UPS Backup" },
           ],
         },
       ],
     },
     {
       slug: "solar-solutions",
-      title: "Solar Energy Solutions",
-      badge: "Clean Power",
-      tagline: "Rooftop solar panel arrays, hybrid PV inverters & Racold solar water heaters.",
+      title: "Solar Energy & Power Backup",
+      badge: "04 // CLEAN ENERGY",
+      tagline:
+        "Rooftop solar panel systems, Kirloskar/MPPT PV inverters, C10 battery banks & Racold solar water heaters.",
       description:
-        "Complete residential solar installations built cleanly for tiled and concrete roofs in Kerala — including AC/DC protection boxes, tubular battery banks, and solar water heaters.",
+        "Complete residential solar installations built cleanly for tiled and concrete roofs in Kerala — including AC/DC surge protection boxes, tubular battery banks keeping CCTV/gates online, and Racold solar water heaters.",
       iconName: "Sun",
       image: "/images/2.webp",
-      highlights: ["Rooftop Solar Panels", "PV Inverters & Batteries", "Solar Water Heaters", "AC/DC Protection"],
+      highlights: [
+        "Rooftop Solar Panels",
+        "PV Inverters & Batteries",
+        "Solar Water Heaters",
+        "AC/DC Protection",
+      ],
       innerServices: [
         {
           slug: "rooftop-solar-panels",
           title: "Rooftop Solar Panel Systems",
-          tagline: "Custom galvanized truss mounting engineered for tiled and flat Kerala roofs.",
+          tagline:
+            "Custom galvanized truss mounting engineered for tiled and flat Kerala roofs.",
           description:
-            "High-efficiency mono-PERC and polycrystalline rooftop solar arrays mounted securely over truss-tile roofs with optimal tilt angles and neat UV-protected DC conduit.",
+            "High-efficiency rooftop solar arrays mounted securely over clay-tile or concrete terrace roofs with zero leakage fasteners and UV-rated DC cabling.",
           image: "/images/2.webp",
           features: [
             "Custom rust-resistant elevated metal frames for clay/truss roofs",
-            "Maximum sun orientation tuned for Kerala coastal weather",
-            "Zero roof leakage mounting brackets and sealed cable entries",
-            "On-grid, off-grid, and hybrid options scaled to home load",
+            "Optimal sun tilt tuned for Kerala weather conditions",
+            "Sealed roof penetrations and weatherproof MC4 connectors",
+            "On-grid, off-grid, and hybrid options scaled to your monthly load",
           ],
           idealFor: ["Tiled Roof Residences", "Concrete Terrace Homes", "Small Commercial Roofs"],
           specs: [
             { label: "System Capacity", value: "1 kW – 10 kW Custom Arrays" },
             { label: "Mounting", value: "Galvanized Elevated Truss" },
-            { label: "DC Cabling", value: "UV-Rated 4 sq.mm Solar Cable" },
-            { label: "Lifespan", value: "25-Year Panel Output Rating" },
+            { label: "Cabling", value: "UV-Rated 4 sq.mm Solar Cable" },
+            { label: "Lifespan", value: "25-Year Output Warranty" },
           ],
         },
         {
           slug: "solar-inverters-backup",
           title: "Solar PV Inverters & Battery Backup",
-          tagline: "Heavy-duty solar PCU inverters and tubular battery banks keeping security online.",
+          tagline:
+            "Heavy-duty solar PCU inverters and C10 battery banks keeping security systems online 24/7.",
           description:
-            "Synchronized Kirloskar & MPPT solar PV inverters paired with heavy-duty tubular battery banks so home appliances, CCTV recorders, and motorized gates never lose power.",
+            "Synchronized Kirloskar & MPPT solar PV inverters paired with heavy-duty tubular battery banks so home loads, CCTV recorders, WiFi, and automated gates keep running cleanly.",
           image: "/images/4.webp",
           features: [
-            "MPPT charge controller maximizes battery charging even on cloudy days",
-            "Dedicated Solar AC & DC distribution protection boxes (SPD/MCB)",
+            "MPPT charge controllers maximize charging yield even on monsoon days",
+            "Separate Solar AC & DC distribution protection boxes (SPD/MCB)",
             "High-capacity C10 solar tubular batteries with neat terminal wiring",
-            "Keeps WiFi, CCTV NVR, and automated gates running 24/7",
+            "Prevents downtime on CCTV, WiFi, and automatic gate systems",
           ],
-          idealFor: ["Off-Grid Power Backup", "Hybrid Homes", "Uninterrupted CCTV Power"],
+          idealFor: ["Off-Grid Power Backup", "Hybrid Homes", "24/7 Security Power"],
           specs: [
             { label: "Inverter Tech", value: "MPPT Pure Sine-Wave PV" },
             { label: "Protection", value: "ACDB + DCDB Surge Arresters" },
@@ -556,41 +596,43 @@ export const SITE_CONFIG = {
         {
           slug: "solar-water-heaters",
           title: "Solar Water Heaters",
-          tagline: "Racold evacuated-tube solar water heaters for effortless year-round hot water.",
+          tagline:
+            "Racold evacuated-tube solar water heaters for effortless year-round hot water.",
           description:
-            "High-efficiency evacuated tube collector (ETC) solar water heaters professionally mounted with elevated steel stands and insulated hot-water plumbing.",
+            "High-efficiency evacuated tube collector (ETC) Racold solar water heaters installed with elevated steel stands and insulated plumbing.",
           image: "/images/13.webp",
           features: [
             "Genuine Racold Alpha Plus ETC thermal tubes for rapid heating",
-            "Heavy-duty corrosion-treated stand & hail-resistant borosilicate tubes",
-            "Optional electric thermostat backup for continuous monsoon weeks",
-            "Slashes monthly electric geyser electricity bills drastically",
+            "Corrosion-treated stand & hail-resistant borosilicate glass tubes",
+            "Optional electric thermostat backup for continuous cloudy days",
+            "Significantly lowers monthly electricity geyser costs",
           ],
-          idealFor: ["Family Bathrooms", "Large Multi-Bath Homes", "Hostels & Homestays"],
+          idealFor: ["Family Bathrooms", "Multi-Bath Villas", "Hostels & Homestays"],
           specs: [
             { label: "Featured Brand", value: "Racold Alpha Plus" },
             { label: "Capacity", value: "100 / 150 / 200 / 300 LPD" },
             { label: "Collector", value: "High-Absorption Vacuum Tubes" },
-            { label: "Operation", value: "Zero Electricity Passive Heating" },
+            { label: "Operation", value: "Passive Solar Heating" },
           ],
         },
         {
           slug: "solar-maintenance",
           title: "AC/DC Protection & Maintenance",
-          tagline: "Safe DCDB/ACDB wiring upgrades, battery top-ups & system health audits.",
+          tagline:
+            "Safe DCDB/ACDB wiring upgrades, battery care & solar health inspections.",
           description:
-            "Routine panel cleaning, inverter firmware/load checks, earthing verification, and AC/DC isolator upgrades keeping existing solar plants safe and operating at peak yield.",
+            "Routine panel cleaning, inverter load diagnostics, earthing verification, and AC/DC isolator upgrades keeping solar installations safe and productive.",
           image: "/images/24.webp",
           features: [
-            "AC/DC surge protection & proper lightning earthing inspection",
-            "Battery gravity, terminal tightness & inverter calibration check",
-            "Clean PVC conduit retrofitting and tidy meter board labeling",
-            "Fast local troubleshooting across Chalakudy & Thrissur district",
+            "AC/DC surge protection & earthing resistance testing",
+            "Battery gravity, terminal check & inverter calibration",
+            "Clean PVC conduit retrofitting and labeled breaker boards",
+            "Responsive local service across Chalakudy & Thrissur",
           ],
-          idealFor: ["Existing Solar Homes", "Monsoon Pre-Check", "Safety Upgrades"],
+          idealFor: ["Existing Solar Homes", "Pre-Monsoon Safety Check", "System Upgrades"],
           specs: [
             { label: "Safety Gear", value: "DC SPD + Type-2 AC Breaker" },
-            { label: "Inspection", value: "Voltage / Earthing / Panel Output" },
+            { label: "Inspection", value: "Voltage / Earthing / Panel Yield" },
             { label: "Battery Care", value: "Gravity & Terminal Servicing" },
             { label: "Response", value: "Direct Chalakudy Technician" },
           ],
@@ -599,6 +641,52 @@ export const SITE_CONFIG = {
     },
   ] as ServiceItem[],
   products: [
+    {
+      slug: "foxtek-fx-rm180-roller-gate",
+      name: "Foxtek FX RM180 Roller Swing Gate Opener",
+      category: "Gate Automation",
+      badge: "Foxtek UK • 1000kg",
+      summary:
+        "Heavy-duty 24V DC roller-type automatic swing gate motor supporting up to 1000 kg with 50m wireless remote & unevenness tolerance.",
+      description:
+        "Engineered by Foxtek UK for heavy residential wood, stainless steel, copper, or iron swing gates. Features unlimited >180° opening angle, automatic locking, 0–300mm floor drop-off tolerance, anti-collision rubber wheel, and manual key release during power cuts.",
+      image: "/images/1.jpeg",
+      keySpecs: [
+        { label: "Model", value: "Foxtek FX RM180 (24V DC)" },
+        { label: "Max Gate Weight", value: "1000 kg • 600N Push Force" },
+        { label: "Remote Distance", value: "Up to 50m Wireless + Key Switch" },
+        { label: "Surface Tolerance", value: "Up to 300mm Unevenness" },
+      ],
+      features: [
+        "Mounts neatly to any swing gate regardless of pillar width or floor slope",
+        "Combined automatic closing & electro-mechanical locking with manual key override",
+        "Supports photocell safety beam, flashing light, and optional battery backup",
+        "Includes full site setup, configuration, and warranty servicing in Chalakudy",
+      ],
+    },
+    {
+      slug: "foxtek-fx-230k-swing-gate",
+      name: "Foxtek FX 230K Electromechanical Swing Opener",
+      category: "Gate Automation",
+      badge: "Foxtek UK • 24V DC",
+      summary:
+        "Quiet worm-gear 24V DC swing gate actuator (300 kg / 3.5m per leaf) with end-of-travel slowdown & battery backup support.",
+      description:
+        "Sleek linear worm-gear arm actuator engineered for single or dual-leaf residential swing gates up to 3.5 meters and 300 kg per leaf. Delivers 3000N peak thrust with gentle opening/closing slowdown and quick manual release.",
+      image: "/images/2.jpeg",
+      keySpecs: [
+        { label: "Model", value: "Foxtek FX 230K Worm Gear (24V DC)" },
+        { label: "Leaf Capacity", value: "Up to 300 kg & 3.5m per Leaf" },
+        { label: "Peak Thrust", value: "3000N • 350mm Stroke" },
+        { label: "Backup & Safety", value: "Slowdown + Optional Battery" },
+      ],
+      features: [
+        "DuPont worm gear ensures silent, long-life daily operation",
+        "Supports single-gate or dual-gate symmetrical villa installation",
+        "Integrated quick key release for safe manual movement anytime",
+        "Supplied, calibrated, and serviced locally by Third Eye Security Systems",
+      ],
+    },
     {
       slug: "4k-poe-ip-camera-kit",
       name: "4K PoE IP Bullet & Dome Camera System",
@@ -630,7 +718,7 @@ export const SITE_CONFIG = {
       summary:
         "24/7 vivid color night vision with AI human/vehicle filtering to eliminate false alarms.",
       description:
-        "Upgrade perimeter security with AI cameras that distinguish people and vehicles from swaying coconut leaves or rain, sending instant snapshots straight to your phone with crystal-clear night color.",
+        "Upgrade perimeter security with AI cameras that distinguish people and vehicles from swaying trees or rain, sending instant snapshots straight to your phone with crisp color clarity.",
       image: "/images/19.webp",
       keySpecs: [
         { label: "Smart Engine", value: "Human & Vehicle AI Classification" },
@@ -640,7 +728,7 @@ export const SITE_CONFIG = {
       ],
       features: [
         "Dual-angle perimeter coverage ideal for entrances & backyards",
-        "Accurate alerts without annoying insect or shadow triggers",
+        "Accurate alerts without insect or shadow triggers",
         "Crisp daylight-like color reproduction under low porch light",
         "Installed and calibrated with blind-spot audit in Chalakudy",
       ],
@@ -649,7 +737,7 @@ export const SITE_CONFIG = {
       slug: "smart-wifi-ptz-camera",
       name: "Smart WiFi 360° Pan-Tilt Camera",
       category: "CCTV Cameras",
-      badge: "Easy Setup",
+      badge: "Wireless PTZ",
       summary:
         "Motorized 360° wireless WiFi camera with two-way voice audio and phone tracking.",
       description:
@@ -663,53 +751,30 @@ export const SITE_CONFIG = {
       ],
       features: [
         "Control viewing direction anywhere directly from your smartphone",
-        "Speak with family members, staff, or delivery visitors remotely",
+        "Speak with family members, staff, or visitors remotely",
         "Ideal quick security solution for shops, porches, and rooms",
-        "Neat wall-bracket placement and full phone app pairing included",
-      ],
-    },
-    {
-      slug: "foxtek-gate-motor-drive",
-      name: "Foxtek Motorized Sliding & Swing Gate System",
-      category: "Gate Automation",
-      badge: "Foxtek UK",
-      summary:
-        "Heavy-duty Foxtek remote gate drive for smooth one-touch driveway entry.",
-      description:
-        "Proven Foxtek (foxtek.uk) automated gate motors configured for both sliding tracks and dual curved swing gates, equipped with rolling-code remotes, soft braking, and photocell safety beams.",
-      image: "/images/39.webp",
-      keySpecs: [
-        { label: "Drive Brand", value: "Foxtek (foxtek.uk)" },
-        { label: "Gate Types", value: "Sliding & Dual/Curved Swing" },
-        { label: "Safety", value: "Infrared Obstacle Photocell" },
-        { label: "Manual Release", value: "Keyed Clutch Emergency Override" },
-      ],
-      features: [
-        "Arrive home without stepping out in Kerala heavy rain",
-        "Quiet, high-torque motor built for heavy steel boundary gates",
-        "Supports extra remotes, indoor wall switch, & video door phone unlock",
-        "Clean armored outdoor wiring and full calibration by Nirmal Wilson",
+        "Neat wall-bracket placement and full app pairing included",
       ],
     },
     {
       slug: "panasonic-video-door-phone",
-      name: "Panasonic Color Video Door Intercom (VL-MV71)",
+      name: "Panasonic Video Intercom System (VL-MV71)",
       category: "Smart Access",
-      badge: "Home Access",
+      badge: "VDP Access",
       summary:
-        "Crystal-clear indoor video screen & outdoor night camera to verify visitors before opening.",
+        "Crystal-clear indoor color VDP monitor & outdoor night camera to verify gate visitors safely.",
       description:
-        "Genuine Panasonic video door phone unit with dedicated TALK/OFF controls, wide-angle gate camera station, crystal-clear intercom audio, and electric lock or auto-gate release integration.",
+        "Genuine Panasonic Video Intercom System (VDP) with tactile TALK/OFF controls, wide-angle gate camera station, two-way audio, and automatic gate/door lock trigger integration.",
       image: "/images/36.webp",
       keySpecs: [
         { label: "Monitor Unit", value: "Panasonic VL-MV71 Color LCD" },
         { label: "Intercom", value: "Hands-Free Two-Way Voice" },
-        { label: "Gate Integration", value: "Electric Lock / Gate Trigger Ready" },
+        { label: "Gate Integration", value: "Electric Lock / Auto-Gate Ready" },
         { label: "Night Illumination", value: "Built-in Outdoor LED" },
       ],
       features: [
         "Immediately view who is at your compound gate on indoor screen",
-        "Simple, elderly-friendly tactile TALK and OFF controls",
+        "Simple tactile TALK and OFF controls",
         "Weather-resistant gate unit wired cleanly through underground conduit",
         "Pairs seamlessly with Foxtek automated gates",
       ],
@@ -722,7 +787,7 @@ export const SITE_CONFIG = {
       summary:
         "Complete solar PV array, Kirloskar/MPPT inverter, AC/DC boxes & C10 tubular battery bank.",
       description:
-        "End-to-end solar installation for homes looking to slash electricity bills and keep WiFi, security cameras, and automated gates powered reliably through outages.",
+        "End-to-end solar installation for homes looking to reduce electricity bills and keep WiFi, security cameras, and automated gates powered reliably.",
       image: "/images/4.webp",
       keySpecs: [
         { label: "Inverter", value: "Kirloskar / MPPT Solar PV" },
@@ -731,37 +796,91 @@ export const SITE_CONFIG = {
         { label: "Backup", value: "Tubular C10 Battery Ready" },
       ],
       features: [
-        "Custom roof structure engineered for Chalakudy wind & rain",
+        "Custom roof structure engineered for Kerala wind & rain",
         "Separate surge-protected AC & DC distribution boxes with MCB isolators",
         "Neat surface conduit routing with zero loose wiring",
         "Full load assessment and system handover demonstration",
       ],
     },
     {
-      slug: "unifi-nvr-network-rack",
-      name: "Structured Network Rack & NVR Storage Hub",
-      category: "Smart Access",
-      badge: "Enterprise",
+      slug: "structured-nvr-server-rack",
+      name: "Structured NVR, PoE & Network Server Rack",
+      category: "CCTV Cameras",
+      badge: "Structured IT",
       summary:
-        "Lockable server rack with PoE switches, UniFi WiFi controller, NVR & APC UPS backup.",
+        "Wall-mounted locked metal server cabinet organizing PoE switches, NVR recorders, UPS, and Cat6 patch panels.",
       description:
-        "For villas, clinics, and commercial spaces needing clutter-free IT, CCTV, and EPABX infrastructure inside a ventilated lockable steel rack with UPS backup.",
+        "Built for multi-camera villas, offices, clinics, and commercial sites needing clean heat-ventilated security storage, labeled Cat6 terminations, and centralized power management.",
       image: "/images/34.webp",
       keySpecs: [
-        { label: "Rack Design", value: "Tempered Glass Lockable Cabinet" },
-        { label: "Networking", value: "Fiber / Cat6 Patch Panel + UniFi" },
-        { label: "Power Backup", value: "Integrated Rack-Mount UPS" },
-        { label: "Cooling", value: "Ventilated Roof Fan Assembly" },
+        { label: "Enclosure", value: "Lockable Ventilated Rack Cabinet" },
+        { label: "Switching", value: "Managed PoE + Patch Panel" },
+        { label: "Cabling", value: "Tagged Cat6 / Fiber Drops" },
+        { label: "Backup", value: "Integrated PDU & UPS Ready" },
       ],
       features: [
-        "Eliminates tangled modem, router, PoE switch, and NVR clutter",
-        "Color-coded labeled patch cables for effortless troubleshooting",
-        "Centralized APC UPS protects cameras and WiFi from surges",
-        "Scales seamlessly for multi-floor offices and large homes",
+        "Organized labeled Cat6 terminations for zero troubleshooting guesswork",
+        "Protects DVR/NVR hard drives from dust, heat, and tampering",
+        "Supports UniFi/router integration alongside multi-channel PoE switches",
+        "Neat wall-mounting with concealed conduit entry in Chalakudy",
+      ],
+    },
+    {
+      slug: "smart-touch-automation-panel",
+      name: "Smart Touch Control & Curtain Switch Panel",
+      category: "Smart Access",
+      badge: "Smart Interior",
+      summary:
+        "Tempered-glass capacitive touch panels for motorized curtains, indoor lighting scenes, and smartphone control.",
+      description:
+        "Upgrade living rooms and bedrooms with sleek wall touch modules supporting motorized curtain tracks, scheduled lighting, and app/voice automation.",
+      image: "/images/37.webp",
+      keySpecs: [
+        { label: "Finish", value: "Tempered Glass Capacitive Touch" },
+        { label: "Control", value: "Touch + RF Remote + Mobile App" },
+        { label: "Integrations", value: "Motorized Curtains & Lighting" },
+        { label: "Mounting", value: "Standard Modular Concealed Box" },
+      ],
+      features: [
+        "Smooth quiet motorized curtain open, pause, and close controls",
+        "Works offline at the wall plate even during WiFi interruptions",
+        "Custom lighting scene grouping for porches and living rooms",
+        "Supplied, wired, and paired cleanly by Third Eye technicians",
+      ],
+    },
+    {
+      slug: "racold-solar-water-heater",
+      name: "Racold Alpha Plus Solar Water Heater & Hybrid Bank",
+      category: "Solar & Power",
+      badge: "Solar Thermal",
+      summary:
+        "Evacuated-tube rooftop solar water heater paired with insulated hot-water piping & solar backup options.",
+      description:
+        "High-efficiency ETC solar thermal water heating mounted securely on sloped tiled or flat concrete terraces across Chalakudy homes.",
+      image: "/images/13.webp",
+      keySpecs: [
+        { label: "Brand Line", value: "Racold Alpha Plus ETC" },
+        { label: "Mounting", value: "Sloped Tile / Terrace Frame" },
+        { label: "Thermal Tank", value: "PUF-Insulated Corrosion Guard" },
+        { label: "Support", value: "Annual Flushing & Service" },
+      ],
+      features: [
+        "Delivers reliable hot water year-round with zero recurring power draw",
+        "Heavy-duty corrosion-treated terrace stand secured against monsoon winds",
+        "Clean CPVC insulated hot-water plumbing integration",
+        "Serviced locally from our Chalakudy workshop near St. James Hospital",
       ],
     },
   ] as ProductItem[],
   gallery: [
+    {
+      id: "g-v7",
+      title: "Automatic Gate Operation Showcase",
+      category: "Automated Gates",
+      type: "video",
+      src: "/video/7.mp4",
+      location: "Chalakudy Installation",
+    },
     {
       id: "g-1",
       title: "Hikvision Outdoor Bullet Camera Setup",
@@ -769,14 +888,6 @@ export const SITE_CONFIG = {
       type: "image",
       src: "/images/10.webp",
       location: "Chalakudy Residence",
-    },
-    {
-      id: "g-2",
-      title: "Dual-View Automated Gate & Living Feed",
-      category: "CCTV",
-      type: "image",
-      src: "/images/3.webp",
-      location: "Residential Monitor Setup",
     },
     {
       id: "g-3",
@@ -787,28 +898,12 @@ export const SITE_CONFIG = {
       location: "Chalakudy Villa Entrance",
     },
     {
-      id: "g-4",
-      title: "Curved Track Motorized Gate Installation",
-      category: "Automated Gates",
-      type: "image",
-      src: "/images/6.webp",
-      location: "Residential Driveway",
-    },
-    {
       id: "g-5",
-      title: "Panasonic VL-MV71 Video Door Intercom",
+      title: "Panasonic VL-MV71 Video Intercom (VDP)",
       category: "Home Automation",
       type: "image",
       src: "/images/36.webp",
       location: "Villa Compound Gate",
-    },
-    {
-      id: "g-6",
-      title: "Smart Touch Control & Nurse Call Panel",
-      category: "Home Automation",
-      type: "image",
-      src: "/images/37.webp",
-      location: "Smart Control Suite",
     },
     {
       id: "g-7",
@@ -819,20 +914,44 @@ export const SITE_CONFIG = {
       location: "Chalakudy Rooftop",
     },
     {
-      id: "g-8",
-      title: "Kirloskar Solar PV Inverter & AC/DC Box",
-      category: "Solar",
-      type: "image",
-      src: "/images/4.webp",
-      location: "Solar Utility Room",
-    },
-    {
       id: "g-9",
       title: "8-Channel Commercial CCTV Live Monitor",
       category: "CCTV",
       type: "image",
       src: "/images/12.webp",
       location: "Commercial Site",
+    },
+    {
+      id: "g-2",
+      title: "Dual-View Automated Gate & Living Feed",
+      category: "CCTV",
+      type: "image",
+      src: "/images/3.webp",
+      location: "Residential Monitor Setup",
+    },
+    {
+      id: "g-4",
+      title: "Curved Track Motorized Gate Installation",
+      category: "Automated Gates",
+      type: "image",
+      src: "/images/6.webp",
+      location: "Residential Driveway",
+    },
+    {
+      id: "g-6",
+      title: "Smart Touch Control & Automation Panel",
+      category: "Home Automation",
+      type: "image",
+      src: "/images/37.webp",
+      location: "Smart Control Suite",
+    },
+    {
+      id: "g-8",
+      title: "Kirloskar Solar PV Inverter & AC/DC Box",
+      category: "Solar",
+      type: "image",
+      src: "/images/4.webp",
+      location: "Solar Utility Room",
     },
     {
       id: "g-10",
@@ -892,8 +1011,8 @@ export const SITE_CONFIG = {
     },
     {
       id: "g-v1",
-      title: "Live Project Walkthrough & Security Demo",
-      category: "CCTV",
+      title: "Live Project Walkthrough & Remote Control Demo",
+      category: "Automated Gates",
       type: "video",
       src: "/video/1.mp4",
       location: "Chalakudy Installation",
@@ -909,14 +1028,14 @@ export const SITE_CONFIG = {
     {
       id: "g-v3",
       title: "Surveillance & Smart Entrance Reel",
-      category: "CCTV",
+      category: "Automated Gates",
       type: "video",
       src: "/video/3.mp4",
       location: "Chalakudy",
     },
     {
       id: "g-v4",
-      title: "Motorized Gate Smooth Opening & Close",
+      title: "Motorized Gate Motor Action Close-Up",
       category: "Automated Gates",
       type: "video",
       src: "/video/4.mp4",
@@ -924,8 +1043,8 @@ export const SITE_CONFIG = {
     },
     {
       id: "g-v5",
-      title: "Home Security & Automation Highlight",
-      category: "Home Automation",
+      title: "Foxtek Swing Gate Smooth Drive",
+      category: "Automated Gates",
       type: "video",
       src: "/video/5.mp4",
       location: "Chalakudy Area",
@@ -991,37 +1110,37 @@ export const SITE_CONFIG = {
       id: "faq-1",
       question: "Where is Third Eye Security Systems located in Chalakudy?",
       answer:
-        "We are located at House Number 158, Aryankala Canal Rd Bypass, Near St. James Hospital, Chalakudy, Kerala 680307 (approximately 200 meters from Aryankala Canal Road junction). You can call or WhatsApp us on +91 94972 04143 for a site visit anywhere in Chalakudy and nearby areas.",
+        "We are located at House Number 158, Aryankala Canal Rd Bypass, Near St. James Hospital, Chalakudy, Kerala 680307 (~200m from Aryankala Canal Road junction). Call or WhatsApp +91 94972 04143 for a site visit.",
     },
     {
       id: "faq-2",
-      question: "Which CCTV camera types do you install and service?",
+      question: "Which CCTV camera types do you supply and service?",
       answer:
-        "We supply and install IP PoE cameras, Smart AI human/vehicle detection cameras, Full HD Analog DVR systems with multi-view TV monitors, and 360° WiFi Pan-Tilt cameras — all planned around critical blind spots at your home, gate, or shop.",
+        "We provide sales, installation, configuration, and servicing for IP PoE cameras, AI Smart Detection cameras, Analog HD DVR setups, and 360° WiFi cameras with split-screen TV and mobile live viewing.",
     },
     {
       id: "faq-3",
-      question: "What automated gate brands and gate styles do you handle?",
+      question: "Do you handle automatic gates, shutters, boom barriers & loading docks?",
       answer:
-        "We specialize in motorized sliding gates, single/double swing gates, and curved floor-track drives powered by genuine Foxtek (foxtek.uk) remote gate automation systems, complete with obstacle safety sensors and manual key override.",
+        "Yes. We supply, install, configure, and service Foxtek automatic sliding and swing gates (including FX RM180 up to 1000kg and FX 230K actuators), automatic rolling shutters, vehicle boom barriers, and warehouse loading dock equipment.",
     },
     {
       id: "faq-4",
-      question: "Can I watch my CCTV footage on my TV and mobile phone?",
+      question: "Do you provide Home Automation, Automatic Curtains & Video Intercom (VDP)?",
       answer:
-        "Yes! We configure multi-camera split-screen views directly on your home or shop TV/monitor alongside secure mobile phone viewing on Android and iOS so you can monitor your gate, porch, and living area from anywhere.",
+        "Yes — we install motorized automatic curtains, smart home wall touch panels, Panasonic Video Intercom Systems (VDP) with gate unlock integration, biometric attendance terminals, and structured UniFi/NVR server racks.",
     },
     {
       id: "faq-5",
-      question: "Do you also install Home Automation and Solar systems?",
+      question: "Do you install Rooftop Solar and Solar Water Heaters?",
       answer:
-        "Yes. Along with CCTV and automated gates, our team installs smart wall touch panels, Panasonic video door phones, biometric attendance systems, EPABX/network racks, rooftop solar panel arrays, solar PV inverters/batteries, and Racold solar water heaters.",
+        "Yes. We install rooftop solar panel arrays over tiled and flat roofs, Kirloskar/MPPT solar inverters with AC/DC protection and C10 battery backup, plus Racold solar water heaters.",
     },
     {
       id: "faq-6",
-      question: "What are your working hours and how fast do you respond?",
+      question: "What are your working hours and support scope?",
       answer:
-        "We operate Monday to Saturday from 9:30 AM – 7:00 PM and Sunday from 9:00 AM – 7:30 PM. Proprietor Nirmal Wilson is directly reachable by phone or WhatsApp (+91 94972 04143) for quotations, site surveys, and technical support.",
+        "We are open Monday to Saturday from 9:30 AM – 7:00 PM and Sunday from 9:00 AM – 7:30 PM. We handle complete sales, installation, configuration, and after-sales servicing with direct access to proprietor Nirmal Wilson (+91 94972 04143).",
     },
   ] as FaqItem[],
 };

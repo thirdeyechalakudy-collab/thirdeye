@@ -1,20 +1,23 @@
 import Link from "next/link";
-import { Phone, Mail, MapPin, Clock, ExternalLink } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, ExternalLink, Star } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getGeneralWhatsAppUrl } from "@/lib/whatsapp";
+import RollingLink, { RollingText } from "@/components/ui/RollingLink";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#041B27] text-white pt-12 sm:pt-16 pb-7 border-t border-white/10">
-      <div className="container mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/10">
-          <div className="lg:col-span-4 space-y-3.5">
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-lg bg-[#062838] p-1 border border-[#0CB8F6]/30 flex items-center justify-center shrink-0">
+    <footer className="relative overflow-hidden bg-[#041B27] text-white border-t border-white/10 pt-10 sm:pt-24 lg:pt-28 pb-6 lg:pb-0">
+      <div className="container mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
+        {/* Main Columns (No bottom border above THIRD EYE watermark) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-8 sm:pb-12">
+          {/* Brand Summary */}
+          <div className="lg:col-span-4 space-y-5">
+            <Link href="/" className="inline-flex items-center gap-3">
+              <div className="w-11 h-11 rounded-lg bg-[#062838] p-1.5 border border-[#0CB8F6]/35 flex items-center justify-center shrink-0">
                 <img
                   src="/logo/logo2.png"
                   alt="Third Eye Security Systems logo"
@@ -25,62 +28,69 @@ export default function Footer() {
                 <span className="font-semibold text-lg tracking-tight text-white leading-none">
                   {SITE_CONFIG.shortName}
                 </span>
-                <span className="text-[9px] font-semibold tracking-[0.2em] uppercase text-[#0CB8F6] mt-1">
+                <span className="font-mono-tech text-[9px] font-medium tracking-[0.22em] uppercase text-[#0CB8F6] mt-1">
                   {SITE_CONFIG.subtitle}
                 </span>
               </div>
             </Link>
 
             <p className="text-xs sm:text-sm text-white/70 leading-relaxed max-w-sm">
-              Trusted residential and commercial supplier for CCTV surveillance, Foxtek automated gates, smart home panels, and rooftop solar systems in Chalakudy.
+              Sales, installation, configuration &amp; service across CCTV, Foxtek gates, shutters, curtains, VDP, boom barriers, dock equipment &amp; rooftop solar.
             </p>
 
-            <div className="pt-1 flex flex-wrap gap-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/6 border border-white/10 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-white/85">
+              <Star className="w-3.5 h-3.5 text-[#FBBF24] fill-current" />
+              <span>5.0★ Google Maps ({SITE_CONFIG.googleReviewCount} Reviews)</span>
+            </div>
+
+            <div className="pt-1 flex flex-wrap gap-2.5">
               <a
                 href={getGeneralWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-[11px] font-semibold uppercase tracking-wider text-white bg-[#25D366] hover:bg-[#20ba59] transition-colors"
+                className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-lg font-mono-tech text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.14em] text-white bg-[#25D366] hover:bg-[#20ba59] transition-colors"
               >
                 <FontAwesomeIcon icon={faWhatsapp} className="text-sm" />
-                <span>WhatsApp</span>
+                <RollingText text="WhatsApp" />
               </a>
               <a
                 href={SITE_CONFIG.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[11px] font-semibold uppercase tracking-wider text-white bg-white/8 hover:bg-white/15 border border-white/15 transition-colors"
+                className="group inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg font-mono-tech text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.14em] text-white bg-white/8 hover:bg-[#0CB8F6] hover:text-[#041B27] border border-white/15 hover:border-[#0CB8F6] transition-colors"
               >
-                <span>Google Maps</span>
-                <ExternalLink className="w-3 h-3 text-[#0CB8F6]" />
+                <RollingText text="Directions" />
+                <ExternalLink className="w-3 h-3 text-[#0CB8F6] group-hover:text-[#041B27]" />
               </a>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-6 sm:gap-8 lg:col-span-4">
-            <div className="space-y-3">
-              <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0CB8F6]">
-                Navigation
+          {/* 2-Column Mobile Grid: Menus & Services */}
+          <div className="grid grid-cols-2 gap-6 lg:col-span-5 lg:gap-10">
+            {/* Menus */}
+            <div className="space-y-4">
+              <h4 className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.2em] text-[#0CB8F6]">
+                Menus
               </h4>
-              <ul className="space-y-2 text-xs sm:text-sm text-white/70">
+              <ul className="space-y-2.5 text-[13px] sm:text-sm text-white/75">
                 {SITE_CONFIG.navLinks.map((link) => (
                   <li key={link.name}>
-                    <Link
+                    <RollingLink
                       href={link.href}
+                      label={link.name}
                       className="hover:text-[#0CB8F6] transition-colors"
-                    >
-                      {link.name}
-                    </Link>
+                    />
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="space-y-3">
-              <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0CB8F6]">
-                Divisions
+            {/* Services */}
+            <div className="space-y-4">
+              <h4 className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.2em] text-[#0CB8F6]">
+                Services
               </h4>
-              <ul className="space-y-2 text-xs sm:text-sm text-white/70">
+              <ul className="space-y-2.5 text-[13px] sm:text-sm text-white/75">
                 {SITE_CONFIG.services.map((service) => (
                   <li key={service.slug}>
                     <Link
@@ -95,11 +105,12 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="lg:col-span-4 space-y-3">
-            <h4 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0CB8F6]">
+          {/* Chalakudy Office */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4 className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.2em] text-[#0CB8F6]">
               Chalakudy Office
             </h4>
-            <div className="space-y-2.5 text-xs sm:text-sm text-white/75">
+            <div className="space-y-3 text-xs sm:text-sm text-white/75">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#0CB8F6] shrink-0 mt-0.5" />
                 <span>{SITE_CONFIG.address}</span>
@@ -136,11 +147,24 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-white/50">
-          <p>
-            &copy; {currentYear} {SITE_CONFIG.name}, Chalakudy. All rights reserved.
+        {/* Middle Giant Architectural Wordmark */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none py-8 sm:py-12 lg:py-14 flex justify-center overflow-hidden"
+        >
+          <span className="font-semibold tracking-[-0.04em] leading-[0.86] whitespace-nowrap text-[17vw] sm:text-[15vw] lg:text-[12.5vw] text-white/[0.06]">
+            THIRD EYE
+          </span>
+        </div>
+
+        {/* Bottom Copyright & Proprietor Row */}
+        <div className="border-t border-white/10 py-5 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono-tech text-[10.5px] sm:text-xs uppercase tracking-[0.04em] sm:tracking-[0.12em] text-white/60 text-center sm:text-left">
+          <p className="whitespace-nowrap">
+            &copy; {currentYear} {SITE_CONFIG.name}
           </p>
-          <p>Proprietor: {SITE_CONFIG.proprietor} • 5.0 Rated on Google Maps</p>
+          <p className="whitespace-nowrap">
+            Chalakudy, Kerala &bull; {SITE_CONFIG.proprietor}
+          </p>
         </div>
       </div>
     </footer>

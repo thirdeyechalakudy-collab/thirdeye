@@ -1,4 +1,5 @@
 import React from "react";
+import SplitText from "./SplitText";
 
 interface SectionHeadingProps {
   eyebrow?: string;
@@ -21,13 +22,13 @@ export default function SectionHeading({
 
   return (
     <div
-      className={`max-w-2xl ${
-        isCenter ? "mx-auto text-center" : "text-left"
+      className={`max-w-2xl flex flex-col ${
+        isCenter ? "mx-auto text-center items-center" : "text-left items-start"
       } ${className}`}
     >
       {eyebrow && (
         <div
-          className={`inline-flex items-center gap-2.5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] mb-2 sm:mb-2.5 ${
+          className={`inline-flex items-center gap-2.5 font-mono-tech text-[11px] sm:text-xs font-medium uppercase tracking-[0.22em] mb-2.5 ${
             dark ? "text-[#0CB8F6]" : "text-[#0284C7]"
           }`}
         >
@@ -36,17 +37,18 @@ export default function SectionHeading({
         </div>
       )}
 
-      <h2
-        className={`text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight leading-[1.2] ${
-          dark ? "text-white" : "text-[#062838]"
-        }`}
-      >
-        {title}
-      </h2>
+      <SplitText
+        as="h2"
+        text={title}
+        staggerMs={12}
+        className={`text-[26px] sm:text-3xl lg:text-4xl font-semibold tracking-tight leading-[1.15] ${
+          isCenter ? "justify-center" : "justify-start"
+        } ${dark ? "text-white" : "text-[#062838]"}`}
+      />
 
       {description && (
         <p
-          className={`mt-2 sm:mt-3 text-xs sm:text-sm leading-relaxed ${
+          className={`mt-2.5 sm:mt-3.5 text-xs sm:text-sm leading-relaxed ${
             dark ? "text-white/70" : "text-[#475569]"
           }`}
         >

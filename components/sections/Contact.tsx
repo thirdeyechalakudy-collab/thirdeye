@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Phone, Mail, MapPin, Clock, Send, ExternalLink } from "lucide-react";
+import { Phone, Mail, Send } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
+import { faWhatsapp, faInstagram } from "@fortawesome/free-brands-svg-icons";
 import Reveal from "@/components/ui/Reveal";
 import { SITE_CONFIG } from "@/lib/site-config";
 import {
@@ -17,7 +17,7 @@ export default function Contact() {
     fullName: "",
     phoneNumber: "",
     propertyType: "Independent House / Villa",
-    serviceRequired: "CCTV & Surveillance Systems",
+    serviceRequired: "CCTV System Service (IP / AI / Analog / WiFi)",
     message: "",
   });
 
@@ -44,37 +44,34 @@ export default function Contact() {
 
   return (
     <section id="contact" className="py-12 sm:py-16 lg:py-20 bg-white">
-      <div className="container mx-auto px-3 sm:px-6 lg:px-8">
+      <div className="container mx-auto px-3 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
-          {/* Left: Direct Business & Location Details */}
+          {/* Left: Clean White Professional Contact Cards (Flex 2-up layout) */}
           <Reveal className="lg:col-span-5">
-            <div className="p-5 sm:p-7 rounded-xl bg-[#062838] text-white border border-[#0CB8F6]/20 shadow-lg space-y-4">
+            <div className="p-5 sm:p-7 rounded-xl bg-white border border-[#DCE7EE] shadow-sm space-y-5">
               <div>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#0CB8F6]">
+                <span className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.2em] text-[#0284C7]">
                   Chalakudy Office
                 </span>
-                <h2 className="text-lg sm:text-xl font-semibold mt-1">
+                <h2 className="text-[24px] sm:text-2xl font-semibold text-[#062838] mt-1 tracking-tight">
                   Speak With {SITE_CONFIG.proprietor}
                 </h2>
-                <p className="text-xs sm:text-sm text-white/75 mt-1.5 leading-relaxed">
-                  Request a site survey, CCTV blind-spot evaluation, Foxtek gate automation estimate, or rooftop solar consultation across Chalakudy &amp; nearby areas.
-                </p>
               </div>
 
-              <div className="space-y-2.5 pt-1">
+              <div className="flex flex-col gap-3">
                 <a
                   href={`tel:${SITE_CONFIG.phoneRaw}`}
-                  className="flex items-start gap-3 p-3 rounded-lg bg-white/8 border border-white/10 hover:border-[#0CB8F6] transition-colors"
+                  className="flex items-start gap-3 p-3.5 rounded-xl bg-[#F4F8FB] border border-[#DCE7EE] hover:border-[#0CB8F6] transition-colors"
                 >
-                  <div className="w-9 h-9 rounded-lg bg-[#0CB8F6]/15 text-[#0CB8F6] flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-white border border-[#DCE7EE] text-[#0284C7] flex items-center justify-center shrink-0">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-white/60">
+                    <span className="font-mono-tech text-[10px] font-medium uppercase tracking-wider text-[#64748B]">
                       Phone Call
                     </span>
-                    <p className="text-xs sm:text-sm font-semibold text-white">
-                      {SITE_CONFIG.phoneDisplay} / {SITE_CONFIG.phoneAlt}
+                    <p className="text-xs sm:text-sm font-semibold text-[#062838] mt-0.5">
+                      {SITE_CONFIG.phoneDisplay}
                     </p>
                   </div>
                 </a>
@@ -83,95 +80,71 @@ export default function Contact() {
                   href={getGeneralWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-3 p-3 rounded-lg bg-[#25D366]/15 border border-[#25D366]/35 hover:bg-[#25D366]/25 transition-colors"
+                  className="flex items-start gap-3 p-3.5 rounded-xl bg-[#F4F8FB] border border-[#DCE7EE] hover:border-[#25D366] transition-colors"
                 >
                   <div className="w-9 h-9 rounded-lg bg-[#25D366] text-white flex items-center justify-center shrink-0">
                     <FontAwesomeIcon icon={faWhatsapp} className="text-base" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#4ADE80]">
-                      WhatsApp Business
+                    <span className="font-mono-tech text-[10px] font-medium uppercase tracking-wider text-[#64748B]">
+                      WhatsApp
                     </span>
-                    <p className="text-xs sm:text-sm font-semibold text-white">
-                      Chat Instantly ({SITE_CONFIG.phoneLocal})
+                    <p className="text-xs sm:text-sm font-semibold text-[#062838] mt-0.5">
+                      {SITE_CONFIG.phoneLocal}
                     </p>
                   </div>
                 </a>
 
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="flex items-start gap-3 p-3 rounded-lg bg-white/8 border border-white/10 hover:border-[#0CB8F6] transition-colors"
+                  className="flex items-start gap-3 p-3.5 rounded-xl bg-[#F4F8FB] border border-[#DCE7EE] hover:border-[#0CB8F6] transition-colors"
                 >
-                  <div className="w-9 h-9 rounded-lg bg-[#0CB8F6]/15 text-[#0CB8F6] flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-white border border-[#DCE7EE] text-[#0284C7] flex items-center justify-center shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-white/60">
+                    <span className="font-mono-tech text-[10px] font-medium uppercase tracking-wider text-[#64748B]">
                       Email
                     </span>
-                    <p className="text-xs sm:text-sm font-semibold text-white truncate">
+                    <p className="text-xs sm:text-sm font-semibold text-[#062838] mt-0.5 truncate">
                       {SITE_CONFIG.email}
                     </p>
                   </div>
                 </a>
 
-                <div className="flex items-start gap-3 p-3 rounded-lg bg-white/8 border border-white/10">
-                  <div className="w-9 h-9 rounded-lg bg-[#0CB8F6]/15 text-[#0CB8F6] flex items-center justify-center shrink-0">
-                    <MapPin className="w-4 h-4" />
+                <a
+                  href="#"
+                  className="flex items-start gap-3 p-3.5 rounded-xl bg-[#F4F8FB] border border-[#DCE7EE] hover:border-[#0CB8F6] transition-colors"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-white border border-[#DCE7EE] text-[#062838] flex items-center justify-center shrink-0">
+                    <FontAwesomeIcon icon={faInstagram} className="text-base" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-white/60">
-                      Address
+                    <span className="font-mono-tech text-[10px] font-medium uppercase tracking-wider text-[#64748B]">
+                      Instagram
                     </span>
-                    <p className="text-xs text-white/90 leading-relaxed mt-0.5">
-                      {SITE_CONFIG.address}
+                    <p className="text-xs sm:text-sm font-semibold text-[#062838] mt-0.5">
+                      {SITE_CONFIG.name}
                     </p>
-                    <a
-                      href={SITE_CONFIG.googleMapsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 mt-1 text-[11px] font-semibold text-[#0CB8F6] hover:underline"
-                    >
-                      <span>Open in Google Maps</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
                   </div>
-                </div>
-
-                <div className="flex items-start gap-3 p-3 rounded-lg bg-white/8 border border-white/10">
-                  <div className="w-9 h-9 rounded-lg bg-[#0CB8F6]/15 text-[#0CB8F6] flex items-center justify-center shrink-0">
-                    <Clock className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-white/60">
-                      Business Hours
-                    </span>
-                    <p className="text-xs text-white mt-0.5">
-                      {SITE_CONFIG.hours.weekdays}
-                    </p>
-                    <p className="text-xs text-white/70">{SITE_CONFIG.hours.sunday}</p>
-                  </div>
-                </div>
+                </a>
               </div>
             </div>
           </Reveal>
 
-          {/* Right: Interactive Enquiry Form */}
+          {/* Right: Clean Enquiry Form */}
           <Reveal delay={100} className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="p-5 sm:p-7 rounded-xl bg-[#F4F8FB] border border-[#DCE7EE] space-y-4"
+              className="p-5 sm:p-7 rounded-xl bg-white border border-[#DCE7EE] shadow-sm space-y-4"
             >
               <div>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#0284C7]">
-                  Free Site Survey &amp; Quote
+                <span className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.2em] text-[#0284C7]">
+                  Free Site Survey
                 </span>
-                <h3 className="text-lg sm:text-xl font-semibold text-[#062838] mt-1">
+                <h3 className="text-[24px] sm:text-2xl font-semibold text-[#062838] mt-1 tracking-tight">
                   Send Your Requirements via WhatsApp
                 </h3>
-                <p className="text-xs sm:text-sm text-[#475569] mt-1">
-                  Enter your property details to open a structured enquiry directly with {SITE_CONFIG.proprietor}.
-                </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -186,7 +159,7 @@ export default function Contact() {
                       setFormData((p) => ({ ...p, fullName: e.target.value }))
                     }
                     placeholder="Enter your name"
-                    className="w-full rounded-lg border border-[#DCE7EE] bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#062838] focus:border-[#0CB8F6] focus:outline-none"
+                    className="w-full rounded-lg border border-[#DCE7EE] bg-[#F4F8FB] px-3.5 py-2.5 text-xs sm:text-sm text-[#062838] focus:bg-white focus:border-[#0CB8F6] focus:outline-none"
                   />
                   {formErrors.fullName && (
                     <p className="mt-1 text-[11px] text-red-600">
@@ -206,7 +179,7 @@ export default function Contact() {
                       setFormData((p) => ({ ...p, phoneNumber: e.target.value }))
                     }
                     placeholder="+91 94972 04143"
-                    className="w-full rounded-lg border border-[#DCE7EE] bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#062838] focus:border-[#0CB8F6] focus:outline-none"
+                    className="w-full rounded-lg border border-[#DCE7EE] bg-[#F4F8FB] px-3.5 py-2.5 text-xs sm:text-sm text-[#062838] focus:bg-white focus:border-[#0CB8F6] focus:outline-none"
                   />
                   {formErrors.phoneNumber && (
                     <p className="mt-1 text-[11px] text-red-600">
@@ -226,7 +199,7 @@ export default function Contact() {
                     onChange={(e) =>
                       setFormData((p) => ({ ...p, propertyType: e.target.value }))
                     }
-                    className="w-full rounded-lg border border-[#DCE7EE] bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#062838] focus:border-[#0CB8F6] focus:outline-none"
+                    className="w-full rounded-lg border border-[#DCE7EE] bg-[#F4F8FB] px-3.5 py-2.5 text-xs sm:text-sm text-[#062838] focus:bg-white focus:border-[#0CB8F6] focus:outline-none"
                   >
                     <option>Independent House / Villa</option>
                     <option>Shop / Commercial Showroom</option>
@@ -247,13 +220,13 @@ export default function Contact() {
                         serviceRequired: e.target.value,
                       }))
                     }
-                    className="w-full rounded-lg border border-[#DCE7EE] bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#062838] focus:border-[#0CB8F6] focus:outline-none"
+                    className="w-full rounded-lg border border-[#DCE7EE] bg-[#F4F8FB] px-3.5 py-2.5 text-xs sm:text-sm text-[#062838] focus:bg-white focus:border-[#0CB8F6] focus:outline-none"
                   >
-                    <option>CCTV &amp; Surveillance Systems</option>
-                    <option>IP / AI / WiFi / Analog Cameras</option>
-                    <option>Automated Gate Systems (Foxtek)</option>
-                    <option>Home Automation &amp; Video Door Phone</option>
-                    <option>Rooftop Solar / Solar Water Heater</option>
+                    <option>CCTV System Service (IP / AI / Analog / WiFi)</option>
+                    <option>Automatic Gate / Shutter / Boom Barrier / Loading Dock</option>
+                    <option>Home Automation / Automatic Curtains / VDP Intercom</option>
+                    <option>Rooftop Solar / Inverters &amp; Solar Water Heater</option>
+                    <option>Sales, Configuration &amp; Service Support</option>
                   </select>
                 </div>
               </div>
@@ -269,20 +242,34 @@ export default function Contact() {
                     setFormData((p) => ({ ...p, message: e.target.value }))
                   }
                   placeholder="Share camera count, gate type, location in Chalakudy/nearby town..."
-                  className="w-full rounded-lg border border-[#DCE7EE] bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#062838] focus:border-[#0CB8F6] focus:outline-none resize-none"
+                  className="w-full rounded-lg border border-[#DCE7EE] bg-[#F4F8FB] px-3.5 py-2.5 text-xs sm:text-sm text-[#062838] focus:bg-white focus:border-[#0CB8F6] focus:outline-none resize-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-white bg-[#062838] hover:bg-[#0284C7] transition-colors cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#041B27] bg-[#0CB8F6] hover:bg-[#062838] hover:text-white transition-colors cursor-pointer"
               >
-                <Send className="w-3.5 h-3.5 text-[#0CB8F6]" />
+                <Send className="w-3.5 h-3.5" />
                 <span>Send Enquiry on WhatsApp</span>
               </button>
             </form>
           </Reveal>
         </div>
+
+        {/* Bottom Embedded Google Maps Location Iframe */}
+        <Reveal>
+          <div className="rounded-xl overflow-hidden border border-[#DCE7EE] bg-[#F4F8FB] shadow-sm">
+            <iframe
+              title="Third Eye Security Systems Chalakudy Location Map"
+              src="https://maps.google.com/maps?cid=18274035554373995395&z=16&output=embed"
+              className="w-full h-[320px] sm:h-[400px] border-0 block"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+        </Reveal>
       </div>
     </section>
   );
