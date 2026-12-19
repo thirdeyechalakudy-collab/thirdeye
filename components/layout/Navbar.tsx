@@ -99,7 +99,13 @@ export default function Navbar() {
       )}
 
       {/* Fixed Rounded Header (Transparent on Hero Top, White on Scroll & External Routes) */}
-      <header className="fixed top-0 left-0 right-0 z-50 pt-2.5 sm:pt-3.5 pointer-events-none">
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 pointer-events-none transition-[padding] duration-300 ${
+          isTransparentHeroTop
+            ? "pt-5 sm:pt-6 lg:pt-7"
+            : "pt-2.5 sm:pt-3.5"
+        }`}
+      >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div
             ref={navContainerRef}
@@ -111,7 +117,7 @@ export default function Navbar() {
           >
             <div
               className={`flex items-center justify-between gap-4 py-2.5 sm:py-3 transition-all duration-300 ${
-                isTransparentHeroTop ? "px-0" : "px-3.5 sm:px-5"
+                isTransparentHeroTop ? "px-2 sm:px-2.5 lg:px-3.5" : "px-3.5 sm:px-5"
               }`}
             >
               {/* Left: Brand Logo */}
