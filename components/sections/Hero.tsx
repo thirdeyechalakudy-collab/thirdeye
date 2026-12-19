@@ -81,7 +81,7 @@ export default function Hero() {
             className="hidden lg:block w-full h-full object-cover object-center"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/22 to-black/25 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/22 to-black/25 pointer-events-none" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/25 via-black/15 to-transparent pointer-events-none" />
       </div>
 

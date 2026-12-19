@@ -23,9 +23,10 @@ export default function Navbar() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const dropdownTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const navContainerRef = useRef<HTMLDivElement>(null);
 
   const isTransparentHeroTop =
-    pathname === "/" && !scrolled && !mobileMenuOpen && !servicesOpen;
+    pathname === "/" && !scrolled && !mobileMenuOpen;
 
   useEffect(() => {
     const onScroll = () => {
@@ -34,6 +35,40 @@ export default function Navbar() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen && !servicesOpen) return;
+
+    const handleOutsidePointerDown = (event: PointerEvent) => {
+      if (
+        navContainerRef.current &&
+        !navContainerRef.current.contains(event.target as Node)
+      ) {
+        setMobileMenuOpen(false);
+        setServicesOpen(false);
+      }
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+        setServicesOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", handleOutsidePointerDown);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsidePointerDown);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [mobileMenuOpen, servicesOpen]);
+
+  useEffect(() => {
+    return () => {
+      if (dropdownTimerRef.current) clearTimeout(dropdownTimerRef.current);
+    };
   }, []);
 
   const isActive = (href: string) =>
@@ -55,10 +90,19 @@ export default function Navbar() {
 
   return (
     <>
+      {mobileMenuOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 z-40 lg:hidden bg-black/15"
+        />
+      )}
+
       {/* Fixed Rounded Header (Transparent on Hero Top, White on Scroll & External Routes) */}
       <header className="fixed top-0 left-0 right-0 z-50 pt-2.5 sm:pt-3.5 pointer-events-none">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div
+            ref={navContainerRef}
             className={`pointer-events-auto relative rounded-xl border transition-all duration-300 ${
               isTransparentHeroTop
                 ? "bg-transparent border-transparent text-white"

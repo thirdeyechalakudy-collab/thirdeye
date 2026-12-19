@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectCoverflow, Autoplay } from "swiper/modules";
+import type { Swiper as SwiperType } from "swiper";
 import { Fancybox } from "@fancyapps/ui";
 import { ArrowUpRight, Play, MapPin, Expand } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -23,27 +24,52 @@ export default function GalleryPreview() {
     () => true,
     () => false
   );
-  const containerRef = useRef<HTMLDivElement>(null);
+  const swiperRef = useRef<SwiperType | null>(null);
+  const pointerDownPos = useRef<{ x: number; y: number } | null>(null);
   const allItems = SITE_CONFIG.gallery;
 
   useEffect(() => {
-    const el = containerRef.current;
-    if (!mounted || !el) return;
-
-    Fancybox.bind(el, "[data-fancybox='home-gallery']", {
-      Carousel: {
-        infinite: true,
-      },
-    });
     return () => {
-      Fancybox.unbind(el);
+      Fancybox.close();
     };
-  }, [mounted]);
+  }, []);
+
+  const openLightbox = useCallback(
+    (startIndex: number) => {
+      const swiper = swiperRef.current;
+      swiper?.autoplay?.stop();
+
+      const slides = allItems.map((item) => ({
+        src: item.src,
+        caption: buildFancyboxCaption(item),
+        ...(item.type === "video" ? { type: "html5video" as const } : {}),
+      }));
+
+      Fancybox.show(slides, {
+        startIndex,
+        placeFocusBack: false,
+        Hash: false,
+        Carousel: {
+          infinite: true,
+        },
+        on: {
+          destroy: () => {
+            const activeSwiper = swiperRef.current;
+            if (activeSwiper && !activeSwiper.destroyed) {
+              activeSwiper.update();
+              activeSwiper.autoplay?.start();
+            }
+          },
+        },
+      });
+    },
+    [allItems]
+  );
 
   return (
     <section
       id="gallery"
-      className="py-14 sm:py-20 lg:py-24 bg-white overflow-hidden"
+      className="py-14 sm:py-20 lg:py-24 bg-white overflow-x-clip"
     >
       <div className="container mx-auto px-3 sm:px-6 lg:px-8">
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
@@ -64,15 +90,21 @@ export default function GalleryPreview() {
         </Reveal>
 
         {/* 3D Coverflow Gallery Slider (All Photos & Videos) */}
-        <div ref={containerRef} className="w-full !overflow-visible py-2 sm:py-4">
+        <div className="w-full py-2 sm:py-4">
           {mounted && (
             <Swiper
               modules={[EffectCoverflow, Autoplay]}
+              onSwiper={(instance) => {
+                swiperRef.current = instance;
+              }}
               effect="coverflow"
               grabCursor={true}
               centeredSlides={true}
               loop={true}
               slidesPerView="auto"
+              watchSlidesProgress={true}
+              observer={true}
+              observeParents={true}
               speed={750}
               autoplay={{
                 delay: 2800,
@@ -88,16 +120,26 @@ export default function GalleryPreview() {
               }}
               className="w-full !overflow-visible"
             >
-              {allItems.map((item) => (
+              {allItems.map((item, idx) => (
                 <SwiperSlide
                   key={item.id}
-                  className="!w-[290px] sm:!w-[390px] lg:!w-[460px] !max-w-[calc(100%-36px)]"
+                  className="!w-[270px] sm:!w-[390px] lg:!w-[460px]"
                 >
-                  <a
-                    href={item.src}
-                    data-fancybox="home-gallery"
-                    data-caption={buildFancyboxCaption(item)}
-                    className="group relative aspect-[3/4] sm:aspect-[16/10] w-full rounded-xl overflow-hidden border border-[#DCE7EE] bg-[#041B27] hover:border-[#0CB8F6] shadow-xl transition-all block text-left"
+                  <button
+                    type="button"
+                    onPointerDown={(e) => {
+                      pointerDownPos.current = { x: e.clientX, y: e.clientY };
+                    }}
+                    onClick={(e) => {
+                      if (pointerDownPos.current) {
+                        const dx = Math.abs(e.clientX - pointerDownPos.current.x);
+                        const dy = Math.abs(e.clientY - pointerDownPos.current.y);
+                        pointerDownPos.current = null;
+                        if (dx > 8 || dy > 8) return;
+                      }
+                      openLightbox(idx);
+                    }}
+                    className="group relative aspect-[3/4] sm:aspect-[16/10] w-full rounded-xl overflow-hidden border border-[#DCE7EE] bg-[#041B27] hover:border-[#0CB8F6] shadow-xl transition-colors block text-left cursor-pointer"
                   >
                     {item.type === "video" ? (
                       <video
@@ -105,18 +147,18 @@ export default function GalleryPreview() {
                         muted
                         playsInline
                         preload="metadata"
-                        className="w-full h-full object-cover opacity-85 group-hover:scale-[1.04] transition-transform duration-700"
+                        className="w-full h-full object-cover opacity-85"
                       />
                     ) : (
                       <img
                         src={item.src}
                         alt={item.title}
-                        className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700"
+                        className="w-full h-full object-cover"
                         loading="lazy"
                       />
                     )}
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#041B27]/88 via-[#041B27]/15 to-[#041B27]/35" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#041B27]/88 via-[#041B27]/15 to-[#041B27]/35 pointer-events-none" />
 
                     <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-transparent border border-white/45 font-mono-tech text-[10px] font-medium uppercase tracking-wider text-white">
                       {item.type === "video" && <Play className="w-3 h-3 fill-current" />}
@@ -129,7 +171,7 @@ export default function GalleryPreview() {
 
                     {item.type === "video" && (
                       <span className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                        <span className="w-11 h-11 rounded-lg bg-[#0CB8F6]/90 text-[#041B27] flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                        <span className="w-11 h-11 rounded-lg bg-[#0CB8F6]/90 text-[#041B27] flex items-center justify-center shadow-lg">
                           <Play className="w-4 h-4 fill-current ml-0.5" />
                         </span>
                       </span>
@@ -144,7 +186,7 @@ export default function GalleryPreview() {
                         <span>{item.location}</span>
                       </p>
                     </div>
-                  </a>
+                  </button>
                 </SwiperSlide>
               ))}
             </Swiper>
