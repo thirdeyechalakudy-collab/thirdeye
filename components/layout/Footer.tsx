@@ -6,11 +6,25 @@ import { SITE_CONFIG } from "@/lib/site-config";
 import { getGeneralWhatsAppUrl } from "@/lib/whatsapp";
 import RollingLink, { RollingText } from "@/components/ui/RollingLink";
 
+const WORDMARK_GROUPS = ["THIRD", "EYE", "SECURITY", "SYSTEMS"].reduce<
+  { word: string; chars: { ch: string; delayMs: number }[] }[]
+>((groups, word) => {
+  const prevCount = groups.reduce((acc, g) => acc + g.chars.length, 0);
+  groups.push({
+    word,
+    chars: word.split("").map((ch, idx) => ({
+      ch,
+      delayMs: (prevCount + idx) * 85,
+    })),
+  });
+  return groups;
+}, []);
+
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-[#041B27] text-white border-t border-white/10 pt-10 sm:pt-24 lg:pt-28 pb-6 lg:pb-0">
+    <footer className="relative overflow-hidden bg-[#041B27] text-white pt-10 sm:pt-14 lg:pt-16 pb-6 lg:pb-0">
       <div className="container mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
         {/* Main Columns (No bottom border above THIRD EYE watermark) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-8 sm:pb-12">
@@ -122,7 +136,7 @@ export default function Footer() {
                   href={`tel:${SITE_CONFIG.phoneRaw}`}
                   className="hover:text-white transition-colors"
                 >
-                  {SITE_CONFIG.phoneDisplay} ({SITE_CONFIG.proprietor})
+                  {SITE_CONFIG.phoneDisplay}
                 </a>
               </div>
 
@@ -147,23 +161,51 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Middle Giant Architectural Wordmark */}
+      </div>
+
+      {/* Full-Width Responsive Animated Architectural Wordmark (px-4 Mobile, px-6 Desktop) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none w-full px-4 sm:px-6 pb-4 sm:py-12 lg:py-10 relative z-10 overflow-x-clip"
+      >
         <div
-          aria-hidden="true"
-          className="pointer-events-none select-none py-8 sm:py-12 lg:py-14 flex justify-center overflow-hidden"
+          style={{ containerType: "inline-size" }}
+          className="w-full flex justify-center"
         >
-          <span className="font-semibold tracking-[-0.04em] leading-[0.86] whitespace-nowrap text-[17vw] sm:text-[15vw] lg:text-[12.5vw] text-white/[0.06]">
-            THIRD EYE
+          <span className="inline-flex items-center justify-center gap-x-[0.24em] font-semibold tracking-[-0.03em] leading-none whitespace-nowrap text-[6.05cqw] py-[0.2em]">
+            {WORDMARK_GROUPS.map((group) => (
+              <span key={group.word} className="inline-flex whitespace-nowrap">
+                {group.chars.map((item, idx) => (
+                  <span
+                    key={`${group.word}-${idx}`}
+                    className="footer-wave-char"
+                    style={{ animationDelay: `${item.delayMs}ms` }}
+                  >
+                    {item.ch}
+                  </span>
+                ))}
+              </span>
+            ))}
           </span>
         </div>
+      </div>
 
-        {/* Bottom Copyright & Proprietor Row */}
+      <div className="container mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
+        {/* Bottom Copyright & ZYWEBS Credit Row */}
         <div className="border-t border-white/10 py-5 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono-tech text-[10.5px] sm:text-xs uppercase tracking-[0.04em] sm:tracking-[0.12em] text-white/60 text-center sm:text-left">
           <p className="whitespace-nowrap">
-            &copy; {currentYear} {SITE_CONFIG.name}
+            &copy; {currentYear} {SITE_CONFIG.name} &bull; {SITE_CONFIG.proprietor}
           </p>
           <p className="whitespace-nowrap">
-            Chalakudy, Kerala &bull; {SITE_CONFIG.proprietor}
+            Designed &amp; Developed by{" "}
+            <a
+              href="https://zywebs.online"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/90 hover:text-[#0CB8F6] underline underline-offset-4 decoration-white/30 hover:decoration-[#0CB8F6] transition-colors font-semibold"
+            >
+              ZYWEBS
+            </a>
           </p>
         </div>
       </div>

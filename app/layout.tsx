@@ -4,6 +4,7 @@ import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
 import SmoothScroll from "@/components/smooth-scroll";
+import PageLoader from "@/components/ui/PageLoader";
 import "./globals.css";
 
 config.autoAddCss = false;
@@ -57,6 +58,7 @@ export default function RootLayout({
       className={`${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
     >
       <body className="bg-white text-[#475569] antialiased">
+        <PageLoader />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

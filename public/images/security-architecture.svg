@@ -1,0 +1,76 @@
+<svg width="520" height="380" viewBox="0 0 520 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="techGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#DCE7EE" stroke-width="0.75" />
+    </pattern>
+    <radialGradient id="cyanGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0CB8F6" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#0CB8F6" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Subtle Engineering Blueprint Grid -->
+  <rect width="520" height="380" rx="16" fill="#F8FAFC" />
+  <rect width="520" height="380" rx="16" fill="url(#techGrid)" />
+  <circle cx="260" cy="190" r="155" fill="url(#cyanGlow)" />
+
+  <!-- Corner Calibration Marks -->
+  <path d="M24 38V24H38" stroke="#0284C7" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M482 24H496V38" stroke="#0284C7" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M24 342V356H38" stroke="#0284C7" stroke-width="1.5" stroke-linecap="round" />
+  <path d="M482 356H496V342" stroke="#0284C7" stroke-width="1.5" stroke-linecap="round" />
+
+  <!-- Orbital Perimeter Rings -->
+  <circle cx="260" cy="190" r="128" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 6" />
+  <circle cx="260" cy="190" r="96" stroke="#0CB8F6" stroke-opacity="0.45" stroke-width="1.25" />
+  <circle cx="260" cy="190" r="64" stroke="#062838" stroke-opacity="0.22" stroke-width="1.25" stroke-dasharray="8 5" />
+
+  <!-- Axis Crosshairs -->
+  <line x1="92" y1="190" x2="428" y2="190" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 4" />
+  <line x1="260" y1="42" x2="260" y2="338" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 4" />
+
+  <!-- Center Third Eye Optical Core -->
+  <circle cx="260" cy="190" r="44" fill="#041B27" stroke="#0CB8F6" stroke-width="2" />
+  <circle cx="260" cy="190" r="28" fill="#062838" stroke="#38BDF8" stroke-width="1.25" stroke-opacity="0.6" />
+  <circle cx="260" cy="190" r="12" fill="#0CB8F6" />
+  <circle cx="266" cy="184" r="4" fill="#FFFFFF" />
+
+  <!-- Connector Paths to 4 Architectural Nodes -->
+  <path d="M164 134L222 168" stroke="#0284C7" stroke-width="1.25" />
+  <path d="M356 134L298 168" stroke="#0284C7" stroke-width="1.25" />
+  <path d="M164 246L222 212" stroke="#0284C7" stroke-width="1.25" />
+  <path d="M356 246L298 212" stroke="#0284C7" stroke-width="1.25" />
+
+  <!-- Node 1: Top-Left CCTV -->
+  <rect x="64" y="96" width="110" height="44" rx="10" fill="#FFFFFF" stroke="#DCE7EE" stroke-width="1.25" />
+  <circle cx="84" cy="118" r="7" fill="#0CB8F6" fill-opacity="0.16" />
+  <circle cx="84" cy="118" r="3" fill="#0284C7" />
+  <text x="98" y="115" fill="#062838" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">CCTV AI</text>
+  <text x="98" y="128" fill="#64748B" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9">24/7 Coverage</text>
+
+  <!-- Node 2: Top-Right Automated Gate -->
+  <rect x="346" y="96" width="110" height="44" rx="10" fill="#FFFFFF" stroke="#DCE7EE" stroke-width="1.25" />
+  <circle cx="366" cy="118" r="7" fill="#0CB8F6" fill-opacity="0.16" />
+  <circle cx="366" cy="118" r="3" fill="#0284C7" />
+  <text x="380" y="115" fill="#062838" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">GATES</text>
+  <text x="380" y="128" fill="#64748B" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9">Foxtek Remote</text>
+
+  <!-- Node 3: Bottom-Left Smart Entry / VDP -->
+  <rect x="64" y="240" width="110" height="44" rx="10" fill="#FFFFFF" stroke="#DCE7EE" stroke-width="1.25" />
+  <circle cx="84" cy="262" r="7" fill="#0CB8F6" fill-opacity="0.16" />
+  <circle cx="84" cy="262" r="3" fill="#0284C7" />
+  <text x="98" y="259" fill="#062838" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">SMART VDP</text>
+  <text x="98" y="272" fill="#64748B" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9">Curtains &amp; Access</text>
+
+  <!-- Node 4: Bottom-Right Solar Backup -->
+  <rect x="346" y="240" width="110" height="44" rx="10" fill="#FFFFFF" stroke="#DCE7EE" stroke-width="1.25" />
+  <circle cx="366" cy="262" r="7" fill="#0CB8F6" fill-opacity="0.16" />
+  <circle cx="366" cy="262" r="3" fill="#0284C7" />
+  <text x="380" y="259" fill="#062838" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">SOLAR PV</text>
+  <text x="380" y="272" fill="#64748B" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9">Clean Power</text>
+
+  <!-- Status Pill Bottom Center -->
+  <rect x="196" y="328" width="128" height="24" rx="12" fill="#FFFFFF" stroke="#DCE7EE" stroke-width="1" />
+  <circle cx="212" cy="340" r="3.5" fill="#22C55E" />
+  <text x="223" y="343" fill="#062838" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600" letter-spacing="0.06em">CHALAKUDY • 5.0★</text>
+</svg>

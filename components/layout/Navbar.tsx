@@ -7,11 +7,13 @@ import {
   Menu,
   X,
   ChevronDown,
+  ChevronRight,
   Phone,
+  Mail,
   ArrowUpRight,
 } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
+import { faWhatsapp, faInstagram } from "@fortawesome/free-brands-svg-icons";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getGeneralWhatsAppUrl } from "@/lib/whatsapp";
 import RollingLink, { RollingText } from "@/components/ui/RollingLink";
@@ -21,7 +23,13 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [hoveredServiceSlug, setHoveredServiceSlug] = useState<string | null>(
+    null
+  );
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [mobileExpandedServiceSlug, setMobileExpandedServiceSlug] = useState<
+    string | null
+  >(null);
   const dropdownTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const navContainerRef = useRef<HTMLDivElement>(null);
 
@@ -47,6 +55,7 @@ export default function Navbar() {
       ) {
         setMobileMenuOpen(false);
         setServicesOpen(false);
+        setHoveredServiceSlug(null);
       }
     };
 
@@ -54,6 +63,7 @@ export default function Navbar() {
       if (event.key === "Escape") {
         setMobileMenuOpen(false);
         setServicesOpen(false);
+        setHoveredServiceSlug(null);
       }
     };
 
@@ -85,6 +95,7 @@ export default function Navbar() {
     if (dropdownTimerRef.current) clearTimeout(dropdownTimerRef.current);
     dropdownTimerRef.current = setTimeout(() => {
       setServicesOpen(false);
+      setHoveredServiceSlug(null);
     }, 140);
   };
 
@@ -98,15 +109,75 @@ export default function Navbar() {
         />
       )}
 
-      {/* Fixed Rounded Header (Transparent on Hero Top, White on Scroll & External Routes) */}
+      {/* Fixed Rounded Header (White Rounded Bar Always; Hero Top Bar Shown Only Before Scroll) */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 pointer-events-none transition-[padding] duration-300 ${
-          isTransparentHeroTop
-            ? "pt-5 sm:pt-6 lg:pt-7"
+          pathname === "/" && !scrolled
+            ? "pt-4 sm:pt-5 lg:pt-6"
             : "pt-2.5 sm:pt-3.5"
         }`}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          {isTransparentHeroTop && (
+            <div className="pointer-events-auto flex items-center justify-between gap-2 pb-2 sm:pb-2.5 mb-1 sm:mb-2 border-b border-white/15 text-[10px] sm:text-xs text-white">
+              <div className="flex items-center gap-3 lg:gap-5 min-w-0">
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="group inline-flex items-center gap-1.5 sm:gap-2 text-white/95 hover:text-white transition-colors font-normal min-w-0"
+                >
+                  <span className="w-[18px] h-[18px] sm:w-6.5 sm:h-6.5 rounded-sm bg-transparent border border-white/50 group-hover:border-white group-hover:bg-white/10 text-white flex items-center justify-center shrink-0 transition-colors">
+                    <Mail className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
+                  </span>
+                  <span className="truncate">{SITE_CONFIG.email}</span>
+                </a>
+                <a
+                  href={`tel:${SITE_CONFIG.phoneRaw}`}
+                  className="group hidden lg:inline-flex items-center gap-2 text-white/95 hover:text-white transition-colors font-normal shrink-0"
+                >
+                  <span className="w-6.5 h-6.5 rounded-sm bg-transparent border border-white/50 group-hover:border-white group-hover:bg-white/10 text-white flex items-center justify-center shrink-0 transition-colors">
+                    <Phone className="w-3.5 h-3.5" />
+                  </span>
+                  <span>{SITE_CONFIG.phoneDisplay}</span>
+                </a>
+              </div>
+              <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+                <a
+                  href={getGeneralWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
+                  className="w-[18px] h-[18px] sm:w-7 sm:h-7 rounded-sm bg-transparent border border-white/50 hover:border-white hover:bg-white/10 text-white flex items-center justify-center transition-colors"
+                >
+                  <FontAwesomeIcon icon={faWhatsapp} className="text-[9px] sm:text-xs" />
+                </a>
+                <a
+                  href={SITE_CONFIG.instagramUrl || "#"}
+                  target={
+                    SITE_CONFIG.instagramUrl && SITE_CONFIG.instagramUrl !== "#"
+                      ? "_blank"
+                      : undefined
+                  }
+                  rel={
+                    SITE_CONFIG.instagramUrl && SITE_CONFIG.instagramUrl !== "#"
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
+                  aria-label="Instagram"
+                  className="w-[18px] h-[18px] sm:w-7 sm:h-7 rounded-sm bg-transparent border border-white/50 hover:border-white hover:bg-white/10 text-white flex items-center justify-center transition-colors"
+                >
+                  <FontAwesomeIcon icon={faInstagram} className="text-[9px] sm:text-xs" />
+                </a>
+                <a
+                  href={`tel:${SITE_CONFIG.phoneRaw}`}
+                  aria-label="Call Us"
+                  className="w-[18px] h-[18px] sm:w-7 sm:h-7 rounded-sm bg-transparent border border-white/50 hover:border-white hover:bg-white/10 text-white flex items-center justify-center transition-colors"
+                >
+                  <Phone className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
+                </a>
+              </div>
+            </div>
+          )}
+
           <div
             ref={navContainerRef}
             className={`pointer-events-auto relative rounded-xl border transition-all duration-300 ${
@@ -117,7 +188,7 @@ export default function Navbar() {
           >
             <div
               className={`flex items-center justify-between gap-4 py-2.5 sm:py-3 transition-all duration-300 ${
-                isTransparentHeroTop ? "px-2 sm:px-2.5 lg:px-3.5" : "px-3.5 sm:px-5"
+                isTransparentHeroTop ? "px-0" : "px-3.5 sm:px-5"
               }`}
             >
               {/* Left: Brand Logo */}
@@ -129,7 +200,7 @@ export default function Navbar() {
                 }}
                 className="flex items-center gap-2.5 group focus:outline-none shrink-0"
               >
-                <div className="w-9 h-9 sm:w-9 sm:h-9 rounded-md sm:rounded-lg bg-[#041B27] p-1 border border-[#0CB8F6]/40 flex items-center justify-center transition-transform group-hover:scale-[1.03]">
+                <div className="w-9 h-9 sm:w-9 sm:h-9 rounded-sm sm:rounded-lg bg-[#041B27] p-1 border border-[#0CB8F6]/40 flex items-center justify-center transition-transform group-hover:scale-[1.03]">
                   <img
                     src="/logo/logo2.png"
                     alt="Third Eye Security Systems logo"
@@ -164,7 +235,9 @@ export default function Navbar() {
                   label="Home"
                   className={`font-mono-tech text-[11px] font-medium uppercase tracking-[0.18em] transition-colors py-1 ${
                     isActive("/")
-                      ? "text-[#0CB8F6]"
+                      ? isTransparentHeroTop
+                        ? "text-[#0CB8F6]"
+                        : "text-[#0284C7]"
                       : isTransparentHeroTop
                         ? "text-white/90 hover:text-[#0CB8F6]"
                         : "text-[#334155] hover:text-[#0284C7]"
@@ -176,14 +249,16 @@ export default function Navbar() {
                   label="About"
                   className={`font-mono-tech text-[11px] font-medium uppercase tracking-[0.18em] transition-colors py-1 ${
                     isActive("/about")
-                      ? "text-[#0CB8F6]"
+                      ? isTransparentHeroTop
+                        ? "text-[#0CB8F6]"
+                        : "text-[#0284C7]"
                       : isTransparentHeroTop
                         ? "text-white/90 hover:text-[#0CB8F6]"
                         : "text-[#334155] hover:text-[#0284C7]"
                   }`}
                 />
 
-                {/* Services Dropdown: Sub-Service Names Only */}
+                {/* Services Dropdown: Sub-Services Open on Hover */}
                 <div
                   className="relative"
                   onMouseEnter={openServicesDropdown}
@@ -195,7 +270,9 @@ export default function Navbar() {
                       label="Services"
                       className={`font-mono-tech text-[11px] font-medium uppercase tracking-[0.18em] transition-colors ${
                         isActive("/services")
-                          ? "text-[#0CB8F6]"
+                          ? isTransparentHeroTop
+                            ? "text-[#0CB8F6]"
+                            : "text-[#0284C7]"
                           : isTransparentHeroTop
                             ? "text-white/90 hover:text-[#0CB8F6]"
                             : "text-[#334155] hover:text-[#0284C7]"
@@ -223,21 +300,82 @@ export default function Navbar() {
                   {servicesOpen && (
                     <div
                       onMouseEnter={openServicesDropdown}
-                      onMouseLeave={closeServicesDropdown}
-                      className="absolute left-0 top-full pt-3 w-64 z-50"
+                      onMouseLeave={() => {
+                        closeServicesDropdown();
+                        setHoveredServiceSlug(null);
+                      }}
+                      className="absolute left-0 top-full pt-3 z-50"
                     >
-                      <div className="rounded-xl bg-white border border-[#DCE7EE] shadow-xl p-2 text-[#062838] divide-y divide-[#F1F5F9]">
-                        {SITE_CONFIG.services.map((service) => (
-                          <Link
-                            key={service.slug}
-                            href={`/services/${service.slug}`}
-                            onClick={() => setServicesOpen(false)}
-                            className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-xs font-medium text-[#062838] hover:bg-[#F4F8FB] hover:text-[#0284C7] transition-colors"
-                          >
-                            <span>{service.title}</span>
-                            <ArrowUpRight className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
-                          </Link>
-                        ))}
+                      <div className="relative flex items-start">
+                        <div className="w-72 rounded-xl bg-white border border-[#DCE7EE] shadow-xl p-2 text-[#062838] divide-y divide-[#F1F5F9]">
+                          {SITE_CONFIG.services.map((service) => {
+                            const isHovered = hoveredServiceSlug === service.slug;
+                            return (
+                              <div
+                                key={service.slug}
+                                onMouseEnter={() =>
+                                  setHoveredServiceSlug(service.slug)
+                                }
+                              >
+                                <Link
+                                  href={`/services/${service.slug}`}
+                                  onClick={() => {
+                                    setServicesOpen(false);
+                                    setHoveredServiceSlug(null);
+                                  }}
+                                  className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-xs font-medium transition-colors ${
+                                    isHovered
+                                      ? "bg-[#F4F8FB] text-[#0284C7]"
+                                      : "text-[#062838] hover:bg-[#F4F8FB] hover:text-[#0284C7]"
+                                  }`}
+                                >
+                                  <span>{service.title}</span>
+                                  <ChevronRight
+                                    className={`w-3.5 h-3.5 shrink-0 transition-transform ${
+                                      isHovered
+                                        ? "text-[#0284C7] translate-x-0.5"
+                                        : "text-[#94A3B8]"
+                                    }`}
+                                  />
+                                </Link>
+                              </div>
+                            );
+                          })}
+                        </div>
+
+                        {hoveredServiceSlug && (() => {
+                          const activeService = SITE_CONFIG.services.find(
+                            (s) => s.slug === hoveredServiceSlug
+                          );
+                          if (!activeService) return null;
+                          return (
+                            <div className="pl-2 w-72">
+                              <div className="rounded-xl bg-white border border-[#DCE7EE] shadow-xl p-2 text-[#062838]">
+                                <div className="px-3 py-1.5 border-b border-[#F1F5F9] mb-1">
+                                  <span className="font-mono-tech text-[9px] font-medium uppercase tracking-[0.18em] text-[#0284C7]">
+                                    {activeService.title}
+                                  </span>
+                                </div>
+                                <div className="divide-y divide-[#F1F5F9]">
+                                  {activeService.innerServices.map((inner) => (
+                                    <Link
+                                      key={inner.slug}
+                                      href={`/services/${activeService.slug}/${inner.slug}`}
+                                      onClick={() => {
+                                        setServicesOpen(false);
+                                        setHoveredServiceSlug(null);
+                                      }}
+                                      className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-medium text-[#062838] hover:bg-[#F4F8FB] hover:text-[#0284C7] transition-colors"
+                                    >
+                                      <span>{inner.title}</span>
+                                      <ArrowUpRight className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
+                                    </Link>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })()}
                       </div>
                     </div>
                   )}
@@ -249,7 +387,9 @@ export default function Navbar() {
                   label="Products"
                   className={`font-mono-tech text-[11px] font-medium uppercase tracking-[0.18em] transition-colors py-1 ${
                     isActive("/products")
-                      ? "text-[#0CB8F6]"
+                      ? isTransparentHeroTop
+                        ? "text-[#0CB8F6]"
+                        : "text-[#0284C7]"
                       : isTransparentHeroTop
                         ? "text-white/90 hover:text-[#0CB8F6]"
                         : "text-[#334155] hover:text-[#0284C7]"
@@ -261,7 +401,9 @@ export default function Navbar() {
                   label="Gallery"
                   className={`font-mono-tech text-[11px] font-medium uppercase tracking-[0.18em] transition-colors py-1 ${
                     isActive("/gallery")
-                      ? "text-[#0CB8F6]"
+                      ? isTransparentHeroTop
+                        ? "text-[#0CB8F6]"
+                        : "text-[#0284C7]"
                       : isTransparentHeroTop
                         ? "text-white/90 hover:text-[#0CB8F6]"
                         : "text-[#334155] hover:text-[#0284C7]"
@@ -269,7 +411,7 @@ export default function Navbar() {
                 />
               </nav>
 
-              {/* Right: Contact Us (Transparent on Hero Top, Brand Color Default When Scrolled/Internal) */}
+              {/* Right: Contact Us (Transparent on Hero Top, Brand Color When Scrolled/Internal) */}
               <div className="flex items-center gap-2.5 shrink-0">
                 <Link
                   href="/contact"
@@ -361,20 +503,57 @@ export default function Navbar() {
 
                   {mobileServicesOpen && (
                     <div className="mt-2 pl-3 border-l border-[#DCE7EE] space-y-1.5">
-                      {SITE_CONFIG.services.map((service) => (
-                        <Link
-                          key={service.slug}
-                          href={`/services/${service.slug}`}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className={`block py-1 text-xs transition-colors ${
-                            isActive(`/services/${service.slug}`)
-                              ? "font-semibold text-[#0284C7]"
-                              : "font-medium text-[#475569] hover:text-[#0284C7]"
-                          }`}
-                        >
-                          {service.title}
-                        </Link>
-                      ))}
+                      {SITE_CONFIG.services.map((service) => {
+                        const isExpanded =
+                          mobileExpandedServiceSlug === service.slug;
+                        return (
+                          <div key={service.slug}>
+                            <div className="flex items-center justify-between gap-2">
+                              <Link
+                                href={`/services/${service.slug}`}
+                                onClick={() => setMobileMenuOpen(false)}
+                                className={`block py-1 text-xs transition-colors ${
+                                  isActive(`/services/${service.slug}`)
+                                    ? "font-semibold text-[#0284C7]"
+                                    : "font-medium text-[#475569] hover:text-[#0284C7]"
+                                }`}
+                              >
+                                {service.title}
+                              </Link>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setMobileExpandedServiceSlug((prev) =>
+                                    prev === service.slug ? null : service.slug
+                                  )
+                                }
+                                aria-label={`Toggle ${service.title} sub-services`}
+                                className="p-1 text-[#64748B] hover:text-[#0284C7] cursor-pointer"
+                              >
+                                <ChevronDown
+                                  className={`w-3.5 h-3.5 transition-transform ${
+                                    isExpanded ? "rotate-180 text-[#0284C7]" : ""
+                                  }`}
+                                />
+                              </button>
+                            </div>
+                            {isExpanded && (
+                              <div className="mt-1 mb-1.5 pl-3 border-l border-[#E2ECF2] space-y-1">
+                                {service.innerServices.map((inner) => (
+                                  <Link
+                                    key={inner.slug}
+                                    href={`/services/${service.slug}/${inner.slug}`}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="block py-0.5 text-[11px] font-medium text-[#64748B] hover:text-[#0284C7] transition-colors"
+                                  >
+                                    {inner.title}
+                                  </Link>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
                   )}
                 </div>

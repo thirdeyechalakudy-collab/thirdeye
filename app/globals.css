@@ -50,10 +50,32 @@ h4,
   border-radius: 9999px !important;
 }
 
+@keyframes footerCharWave {
+  0%,
+  55%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    color: rgba(255, 255, 255, 0.08);
+  }
+  20%,
+  32% {
+    transform: translate3d(0, -0.14em, 0);
+    color: rgba(12, 184, 246, 0.36);
+  }
+}
+
+.footer-wave-char {
+  display: inline-block;
+  will-change: transform, color;
+  animation: footerCharWave 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal-ready,
-  .split-char {
+  .split-char,
+  .footer-wave-char {
     opacity: 1 !important;
     transform: none !important;
+    animation: none !important;
   }
 }

@@ -1,5 +1,6 @@
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
+import WhatWeDo from "@/components/sections/WhatWeDo";
 import Services from "@/components/sections/Services";
 import FeaturedProducts from "@/components/sections/FeaturedProducts";
 import GalleryPreview from "@/components/sections/GalleryPreview";
@@ -14,11 +15,12 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <Hero />
+        <WhatWeDo />
         <Services />
         <FeaturedProducts />
         <GalleryPreview />
-        <Testimonials />
         <FAQ />
+        <Testimonials />
       </main>
       <Footer />
       <FloatingSocials />

@@ -1,3 +1,23 @@
+export interface HeroMediaAsset {
+  src: string;
+  type?: "image" | "video";
+  poster?: string;
+}
+
+export interface HeroSlideItem {
+  id: string;
+  mobile: HeroMediaAsset;
+  desktop: HeroMediaAsset;
+  alt: string;
+  eyebrow: string;
+  headlineLine1: string;
+  headlineLine2: string;
+  subtitle: string;
+  description: string;
+  ctaLabel: string;
+  ctaHref: string;
+}
+
 export interface InnerServiceItem {
   slug: string;
   title: string;
@@ -75,7 +95,7 @@ export const SITE_CONFIG = {
   phoneAlt: "+91 75580 74108",
   phoneRaw: "+919497204143",
   whatsappNumber: "919497204143",
-  email: "nirmalthirdeyesolutions@gmail.com",
+  email: "thirdeyechalakudy@gmail.com",
   address:
     "House No. 158, Aryankala Canal Rd Bypass, Near St. James Hospital, Chalakudy, Kerala 680307",
   shortAddress: "House No. 158, Aryankala Canal Rd Bypass, Chalakudy 680307",
@@ -85,6 +105,7 @@ export const SITE_CONFIG = {
   googleRating: "5.0",
   googleReviewCount: "56+",
   googleMapsUrl: "https://maps.google.com/maps?cid=18274035554373995395",
+  instagramUrl: "#",
   justdialId: "9999PX487-X487-231230214919-N8S7_BZDET",
   hours: {
     weekdays: "Mon – Sat: 9:30 AM – 7:00 PM",
@@ -109,6 +130,64 @@ export const SITE_CONFIG = {
     image: "/images/try.png",
     mobileImage: "/images/mobver.png",
     video: "/video/7.mp4",
+    slides: [
+      {
+        id: "hero-slide-1",
+        mobile: { type: "video", src: "/video/heromob.mp4", poster: "/images/mobver.png" },
+        desktop: { type: "video", src: "/video/hero.mp4", poster: "/images/try.png" },
+        alt: "Third Eye Security Systems CCTV and gate automation showcase",
+        eyebrow: "CHALAKUDY, KERALA",
+        headlineLine1: "Security Engineered",
+        headlineLine2: "To Never Fail.",
+        subtitle: "CCTV SURVEILLANCE • FOXTEK GATES • HOME AUTOMATION",
+        description:
+          "Precision CCTV surveillance, Foxtek automated gates, video intercoms & solar backup across Chalakudy.",
+        ctaLabel: "Schedule Site Survey",
+        ctaHref: "/contact",
+      },
+      {
+        id: "hero-slide-2",
+        mobile: { type: "video", src: "/video/7.mp4", poster: "/images/39.webp" },
+        desktop: { type: "video", src: "/video/7.mp4", poster: "/images/39.webp" },
+        alt: "Automated driveway gate installation in Chalakudy by Third Eye Security Systems",
+        eyebrow: "FOXTEK GATE AUTOMATION",
+        headlineLine1: "Precision Gates",
+        headlineLine2: "& Smart Entry.",
+        subtitle: "MOTORIZED SLIDING & SWING GATES • VIDEO INTERCOMS",
+        description:
+          "Motorized sliding & swing gates, automatic shutters, boom barriers & smart home access engineered to last.",
+        ctaLabel: "Explore Automation",
+        ctaHref: "/services/automated-gates",
+      },
+      {
+        id: "hero-slide-3",
+        mobile: { type: "video", src: "/video/2.mp4", poster: "/images/11.webp" },
+        desktop: { type: "video", src: "/video/2.mp4", poster: "/images/11.webp" },
+        alt: "Residential CCTV and automated property entrance installation",
+        eyebrow: "24/7 CCTV SURVEILLANCE",
+        headlineLine1: "Complete Home",
+        headlineLine2: "Protection.",
+        subtitle: "IP & AI CAMERAS • ANALOG • WIFI SYSTEMS",
+        description:
+          "End-to-end IP & AI cameras, clean concealed wiring & mobile remote viewing tailored for homes and commercial sites.",
+        ctaLabel: "Explore CCTV",
+        ctaHref: "/services/cctv-systems",
+      },
+      {
+        id: "hero-slide-4",
+        mobile: { type: "image", src: "/images/11.webp" },
+        desktop: { type: "image", src: "/images/11.webp" },
+        alt: "Modern Kerala villa multi-point CCTV and solar setup by Third Eye Security Systems",
+        eyebrow: "SALES • INSTALLATION • SERVICE",
+        headlineLine1: "Trusted Across",
+        headlineLine2: "Chalakudy.",
+        subtitle: "CCTV • SMART CURTAINS • ROOFTOP SOLAR BACKUP",
+        description:
+          "Backed by 56+ 5-star reviews in Chalakudy for punctual service, clear walkthroughs, and dependable hardware.",
+        ctaLabel: "View Our Work",
+        ctaHref: "/gallery",
+      },
+    ] as HeroSlideItem[],
     devices: [
       {
         id: "cctv",

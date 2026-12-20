@@ -113,7 +113,17 @@ export default function Contact() {
                 </a>
 
                 <a
-                  href="#"
+                  href={SITE_CONFIG.instagramUrl || "#"}
+                  target={
+                    SITE_CONFIG.instagramUrl && SITE_CONFIG.instagramUrl !== "#"
+                      ? "_blank"
+                      : undefined
+                  }
+                  rel={
+                    SITE_CONFIG.instagramUrl && SITE_CONFIG.instagramUrl !== "#"
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
                   className="flex items-start gap-3 p-3.5 rounded-xl bg-[#F4F8FB] border border-[#DCE7EE] hover:border-[#0CB8F6] transition-colors"
                 >
                   <div className="w-9 h-9 rounded-lg bg-white border border-[#DCE7EE] text-[#062838] flex items-center justify-center shrink-0">
@@ -257,19 +267,18 @@ export default function Contact() {
           </Reveal>
         </div>
 
-        {/* Bottom Embedded Google Maps Location Iframe */}
-        <Reveal>
-          <div className="rounded-xl overflow-hidden border border-[#DCE7EE] bg-[#F4F8FB] shadow-sm">
-            <iframe
-              title="Third Eye Security Systems Chalakudy Location Map"
-              src="https://maps.google.com/maps?cid=18274035554373995395&z=16&output=embed"
-              className="w-full h-[320px] sm:h-[400px] border-0 block"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
-          </div>
-        </Reveal>
+        {/* Bottom Embedded Google Maps Location Iframe (Direct Absolute Fill for Responsive Mobile/Resize Stability) */}
+        <div className="relative w-full h-[300px] sm:h-[380px] lg:h-[420px] rounded-xl overflow-hidden border border-[#DCE7EE] bg-[#F4F8FB] shadow-sm">
+          <iframe
+            title="Third Eye Security Systems Chalakudy Location Map"
+            src="https://maps.google.com/maps?cid=18274035554373995395&z=16&output=embed"
+            width="100%"
+            height="100%"
+            className="absolute inset-0 w-full h-full border-0 block"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </div>
       </div>
     </section>
   );

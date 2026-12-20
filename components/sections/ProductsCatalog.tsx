@@ -27,7 +27,7 @@ export default function ProductsCatalog() {
   return (
     <section className="py-12 sm:py-16 lg:py-20 bg-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center gap-2 mb-8 sm:mb-10">
+        <div className="flex items-center gap-2 mb-8 sm:mb-10 overflow-x-auto flex-nowrap pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {CATEGORIES.map((category) => {
             const active = activeCategory === category;
             return (
@@ -35,7 +35,7 @@ export default function ProductsCatalog() {
                 key={category}
                 type="button"
                 onClick={() => setActiveCategory(category)}
-                className={`px-3.5 py-2 rounded-lg font-mono-tech text-[11px] font-medium uppercase tracking-wider border transition-colors cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap px-3.5 py-2 rounded-lg font-mono-tech text-[11px] font-medium uppercase tracking-wider border transition-colors cursor-pointer ${
                   active
                     ? "bg-transparent border-[#062838] text-[#062838] font-semibold"
                     : "bg-transparent text-[#475569] border-[#DCE7EE] hover:border-[#0CB8F6] hover:text-[#062838]"

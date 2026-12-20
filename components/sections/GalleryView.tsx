@@ -45,9 +45,9 @@ export default function GalleryView() {
   return (
     <section className="py-12 sm:py-16 bg-white">
       <div className="container mx-auto px-3 sm:px-6 lg:px-8">
-        {/* Filter Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-7 sm:mb-9">
-          <div className="flex flex-wrap items-center gap-2">
+        {/* Filter Bar (Horizontal Scroll Without Line Wrapping) */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 mb-7 sm:mb-9">
+          <div className="flex items-center gap-2 overflow-x-auto flex-nowrap pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {FILTER_TABS.map((tab) => {
               const active = activeTab === tab;
               return (
@@ -55,21 +55,21 @@ export default function GalleryView() {
                   key={tab}
                   type="button"
                   onClick={() => setActiveTab(tab)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-mono-tech text-[11px] font-medium uppercase tracking-wider border transition-colors cursor-pointer ${
+                  className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-mono-tech text-[11px] font-medium uppercase tracking-wider border transition-colors cursor-pointer ${
                     active
                       ? "bg-transparent border-[#062838] text-[#062838] font-semibold"
                       : "bg-transparent text-[#475569] border-[#DCE7EE] hover:border-[#0CB8F6] hover:text-[#062838]"
                   }`}
                 >
-                  {tab === "Photos" && <ImageIcon className="w-3.5 h-3.5" />}
-                  {tab === "Videos" && <Film className="w-3.5 h-3.5" />}
+                  {tab === "Photos" && <ImageIcon className="w-3.5 h-3.5 shrink-0" />}
+                  {tab === "Videos" && <Film className="w-3.5 h-3.5 shrink-0" />}
                   <span>{tab}</span>
                 </button>
               );
             })}
           </div>
 
-          <span className="font-mono-tech text-[11px] font-medium text-[#64748B]">
+          <span className="font-mono-tech text-[11px] font-medium text-[#64748B] shrink-0">
             {items.length} installation{items.length === 1 ? "" : "s"}
           </span>
         </div>

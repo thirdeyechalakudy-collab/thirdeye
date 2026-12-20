@@ -24,12 +24,12 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="relative py-20 sm:py-24 lg:py-28 bg-white text-[#062838] overflow-hidden"
+      className="relative py-20 sm:py-24 lg:py-28 bg-white text-[#062838] overflow-visible"
     >
-      {/* Fixed Viewport Background Video inset 2px inside waves so 0px edges stay pure white */}
+      {/* Fixed Viewport Background Video inset 2px at top white wave, flush at dark footer wave */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[2px] bottom-[2px] z-0 overflow-hidden [clip-path:inset(0)]"
+        className="pointer-events-none absolute inset-x-0 top-[2px] bottom-0 z-0 overflow-visible [clip-path:inset(0)]"
       >
         <div className="fixed inset-0">
           <video
@@ -49,7 +49,7 @@ export default function Testimonials() {
       {/* Subtle Minimal Top White Wave */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 right-0 z-10 overflow-hidden leading-none"
+        className="pointer-events-none absolute top-0 left-0 right-0 z-10 overflow-visible leading-none"
       >
         <svg
           viewBox="0 0 1440 50"
@@ -71,20 +71,18 @@ export default function Testimonials() {
                   <span>Google Maps Reviews</span>
                 </div>
 
-                <div className="mt-3.5 flex items-baseline gap-3">
-                  <span className="text-4xl sm:text-5xl font-semibold tracking-tight text-[#062838]">
+                <div className="mt-3 flex items-center gap-2 sm:gap-2.5 flex-nowrap">
+                  <span className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#062838] leading-none shrink-0">
                     {SITE_CONFIG.googleRating}
                   </span>
-                  <div className="flex flex-col">
-                    <div className="flex items-center gap-0.5 text-[#F59E0B]">
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-current" />
-                      ))}
-                    </div>
-                    <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#475569] mt-1">
-                      {SITE_CONFIG.googleReviewCount} Verified Clients
-                    </span>
+                  <div className="flex items-center gap-0.5 text-[#F59E0B] shrink-0">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star key={i} className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current" />
+                    ))}
                   </div>
+                  <span className="font-mono-tech text-[9px] sm:text-[10px] uppercase tracking-wider text-[#475569] whitespace-nowrap shrink-0">
+                    {SITE_CONFIG.googleReviewCount} Verified Clients
+                  </span>
                 </div>
 
                 <h2 className="mt-3.5 text-lg sm:text-xl font-semibold tracking-tight text-[#062838] leading-snug">
@@ -131,7 +129,7 @@ export default function Testimonials() {
               <Swiper
                 modules={[Autoplay, Navigation]}
                 spaceBetween={16}
-                slidesPerView={1}
+                slidesPerView={1.1}
                 onSwiper={setSwiperInstance}
                 autoplay={{
                   delay: 5000,
@@ -180,15 +178,15 @@ export default function Testimonials() {
         </div>
       </div>
 
-      {/* Subtle Minimal Bottom White Wave */}
+      {/* Subtle Minimal Bottom Wave Flowing into Dark Footer */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 right-0 z-10 overflow-hidden leading-none"
+        className="pointer-events-none absolute -bottom-px left-0 right-0 z-10 overflow-visible leading-none"
       >
         <svg
           viewBox="0 0 1440 50"
           preserveAspectRatio="none"
-          className="w-full h-6 sm:h-9 lg:h-11 fill-white block"
+          className="w-full h-6 sm:h-9 lg:h-11 fill-[#041B27] block"
         >
           <path d="M-2,26 C260,6 520,40 820,22 C1080,6 1280,16 1442,34 L1442,52 L-2,52 Z" />
         </svg>
