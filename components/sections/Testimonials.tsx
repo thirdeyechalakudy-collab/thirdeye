@@ -6,6 +6,7 @@ import { Autoplay, Navigation } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import { Star, ChevronLeft, ChevronRight, MapPin, ExternalLink } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
+import SectionHeading from "@/components/ui/SectionHeading";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 import "swiper/css";
@@ -24,50 +25,20 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="relative py-20 sm:py-24 lg:py-28 bg-white text-[#062838] overflow-visible"
+      className="py-8 sm:py-14 lg:py-20 bg-white text-[#062838] overflow-x-clip"
     >
-      {/* Fixed Viewport Background Video inset 2px at top white wave, flush at dark footer wave */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[2px] bottom-0 z-0 overflow-visible [clip-path:inset(0)]"
-      >
-        <div className="fixed inset-0">
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            poster="/images/11.webp"
-            className="w-full h-full object-cover"
-          >
-            <source src="/video/7.mp4" type="video/mp4" />
-          </video>
-          <div className="absolute inset-0 bg-[#041B27]/30" />
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="mb-6 sm:mb-10">
+          <SectionHeading title="Testimonials" />
         </div>
-      </div>
 
-      {/* Subtle Minimal Top White Wave */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 right-0 z-10 overflow-visible leading-none"
-      >
-        <svg
-          viewBox="0 0 1440 50"
-          preserveAspectRatio="none"
-          className="w-full h-6 sm:h-9 lg:h-11 fill-white block"
-        >
-          <path d="M-2,-2 L1442,-2 L1442,22 C1180,46 920,48 660,28 C400,10 180,12 -2,32 Z" />
-        </svg>
-      </div>
-
-      <div className="container mx-auto px-3 sm:px-6 lg:px-8 relative z-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          {/* Left: Light Glassmorphism Google Maps Rating Card (Uniform Fixed Height) */}
+          {/* Left: Google Maps Rating Card (Uniform Fixed Height) */}
           <Reveal className="lg:col-span-4">
-            <div className="h-[250px] sm:h-[270px] rounded-xl bg-white/82 backdrop-blur-xl border border-white/60 shadow-xl p-6 flex flex-col justify-between">
+            <div className="h-[250px] sm:h-[270px] rounded-xl bg-white border border-[#DCE7EE] shadow-xs p-6 flex flex-col justify-between">
               <div>
                 <div className="inline-flex items-center gap-2 font-mono-tech text-[10px] font-semibold uppercase tracking-[0.2em] text-[#0284C7]">
-                  <MapPin className="w-3.5 h-3.5" />
+                  <MapPin className="w-3.5 h-3.5 text-[#0284C7]" />
                   <span>Google Maps Reviews</span>
                 </div>
 
@@ -90,12 +61,12 @@ export default function Testimonials() {
                 </h2>
               </div>
 
-              <div className="pt-3.5 border-t border-[#062838]/10 flex items-center justify-between gap-3">
+              <div className="pt-3.5 border-t border-[#E2ECF2] flex items-center justify-between gap-3">
                 <a
                   href={SITE_CONFIG.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0284C7] hover:text-[#062838] transition-colors"
+                  className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.14em] text-[#062838] hover:text-[#0284C7] transition-colors"
                 >
                   <span>Google Maps</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -105,7 +76,7 @@ export default function Testimonials() {
                   <button
                     type="button"
                     onClick={() => swiperInstance?.slidePrev()}
-                    className="w-8 h-8 rounded-lg bg-white/80 border border-[#CBD5E1] hover:bg-[#0CB8F6] hover:text-[#041B27] hover:border-[#0CB8F6] flex items-center justify-center text-[#062838] transition-colors cursor-pointer"
+                    className="w-8 h-8 rounded-lg bg-[#F8FAFC] border border-[#DCE7EE] hover:bg-[#062838] hover:text-white hover:border-[#062838] flex items-center justify-center text-[#062838] transition-colors cursor-pointer"
                     aria-label="Previous review"
                   >
                     <ChevronLeft className="w-4 h-4" />
@@ -113,7 +84,7 @@ export default function Testimonials() {
                   <button
                     type="button"
                     onClick={() => swiperInstance?.slideNext()}
-                    className="w-8 h-8 rounded-lg bg-white/80 border border-[#CBD5E1] hover:bg-[#0CB8F6] hover:text-[#041B27] hover:border-[#0CB8F6] flex items-center justify-center text-[#062838] transition-colors cursor-pointer"
+                    className="w-8 h-8 rounded-lg bg-[#F8FAFC] border border-[#DCE7EE] hover:bg-[#062838] hover:text-white hover:border-[#062838] flex items-center justify-center text-[#062838] transition-colors cursor-pointer"
                     aria-label="Next review"
                   >
                     <ChevronRight className="w-4 h-4" />
@@ -123,8 +94,8 @@ export default function Testimonials() {
             </div>
           </Reveal>
 
-          {/* Right: Fixed-Height Light Glassmorphism Quote Slider */}
-          <div className="lg:col-span-8 min-w-0 flex items-center">
+          {/* Right: Fixed-Height Clean Quote Slider */}
+          <Reveal delay={90} className="lg:col-span-8 min-w-0 flex items-center">
             {mounted && (
               <Swiper
                 modules={[Autoplay, Navigation]}
@@ -139,11 +110,11 @@ export default function Testimonials() {
                 breakpoints={{
                   768: { slidesPerView: 2 },
                 }}
-                className="w-full"
+                className="w-full !overflow-visible lg:!overflow-hidden"
               >
                 {SITE_CONFIG.testimonials.map((item) => (
                   <SwiperSlide key={item.id}>
-                    <div className="h-[200px] sm:h-[215px] p-5 rounded-xl bg-white/75 backdrop-blur-xl border border-white/65 shadow-xl transition-colors flex flex-col justify-between">
+                    <div className="h-[200px] sm:h-[215px] p-5 rounded-xl bg-white border border-[#DCE7EE] hover:border-[#94A3B8] shadow-xs transition-colors flex flex-col justify-between">
                       <div>
                         <div className="flex items-center gap-0.5 text-[#F59E0B] mb-2.5">
                           {Array.from({ length: item.rating }).map((_, i) => (
@@ -156,7 +127,7 @@ export default function Testimonials() {
                         </p>
                       </div>
 
-                      <div className="pt-3 border-t border-[#062838]/10 flex items-center justify-between gap-2">
+                      <div className="pt-3 border-t border-[#E2ECF2] flex items-center justify-between gap-2">
                         <div>
                           <p className="text-xs sm:text-sm font-semibold text-[#062838]">
                             {item.name}
@@ -165,7 +136,7 @@ export default function Testimonials() {
                             {item.role}
                           </p>
                         </div>
-                        <span className="font-mono-tech text-[10px] font-semibold text-[#0284C7]">
+                        <span className="font-mono-tech text-[10px] font-medium text-[#64748B]">
                           {item.date}
                         </span>
                       </div>
@@ -174,22 +145,8 @@ export default function Testimonials() {
                 ))}
               </Swiper>
             )}
-          </div>
+          </Reveal>
         </div>
-      </div>
-
-      {/* Subtle Minimal Bottom Wave Flowing into Dark Footer */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-px left-0 right-0 z-10 overflow-visible leading-none"
-      >
-        <svg
-          viewBox="0 0 1440 50"
-          preserveAspectRatio="none"
-          className="w-full h-6 sm:h-9 lg:h-11 fill-[#041B27] block"
-        >
-          <path d="M-2,26 C260,6 520,40 820,22 C1080,6 1280,16 1442,34 L1442,52 L-2,52 Z" />
-        </svg>
       </div>
     </section>
   );

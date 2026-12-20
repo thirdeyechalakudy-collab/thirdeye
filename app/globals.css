@@ -19,7 +19,7 @@ html {
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: #ffffff;
   color: #475569;
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;

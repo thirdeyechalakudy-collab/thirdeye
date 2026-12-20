@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { ChevronDown, MessageCircle } from "lucide-react";
-import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
+import SectionHeading from "@/components/ui/SectionHeading";
 import { RollingText } from "@/components/ui/RollingLink";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getGeneralWhatsAppUrl } from "@/lib/whatsapp";
@@ -16,18 +16,13 @@ export default function FAQ() {
   };
 
   return (
-    <section id="faq" className="py-14 sm:py-20 lg:py-24 bg-white">
-      <div className="container mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+    <section id="faq" className="py-8 sm:py-14 lg:py-20 bg-white">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <Reveal>
-              <SectionHeading
-                eyebrow="TECHNICAL FAQ"
-                title="Clear Answers Before Your Site Visit"
-                align="left"
-                className="mb-0 lg:mb-5"
-              />
+            <SectionHeading title="Technical FAQ" className="mb-0 lg:mb-6" />
 
+            <Reveal delay={80}>
               <a
                 href={getGeneralWhatsAppUrl()}
                 target="_blank"

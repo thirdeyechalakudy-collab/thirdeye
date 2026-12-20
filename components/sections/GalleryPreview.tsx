@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { RollingText } from "@/components/ui/RollingLink";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 const FEATURED_GALLERY = [
   {
@@ -21,20 +22,20 @@ const FEATURED_GALLERY = [
   {
     id: "koesia-3",
     heading: "Perimeter Security",
-    src: "/images/10.webp",
+    src: "/images/14.webp",
     alt: "Outdoor architectural bullet camera setup by Third Eye Security Systems",
   },
   {
     id: "koesia-4",
-    heading: "Video Intercom Systems",
-    src: "/images/36.webp",
-    alt: "Video door phone intercom installation in Chalakudy",
+    heading: "Smart Home Control",
+    src: "/images/37.webp",
+    alt: "Capacitive smart touch control panel installation in Chalakudy",
   },
   {
     id: "koesia-5",
     heading: "Rooftop Solar Backup",
-    src: "/images/2.webp",
-    alt: "Tiled roof solar panel installation in Chalakudy",
+    src: "/images/30.webp",
+    alt: "Rooftop solar panel array installation in Chalakudy",
   },
 ] as const;
 
@@ -134,17 +135,10 @@ export default function GalleryPreview() {
     >
       {/* Sticky Full-Viewport Container: Header Above, Blank Image Middle, Title Below */}
       <div className="sticky top-0 h-[100svh] sm:h-screen w-full flex flex-col justify-between bg-white pt-20 sm:pt-24 pb-4 sm:pb-6">
-        {/* Top Row Above Image: Subheading, Heading ('Our Gallery') & Underlined View Full Gallery */}
+        {/* Top Row Above Image: Enlarged SplitText Subheading + Underline & View Full Gallery */}
         <div className="shrink-0 container mx-auto px-4 sm:px-6 lg:px-8 pb-4 sm:pb-5">
           <div className="flex items-end justify-between gap-4">
-            <div>
-              <p className="font-mono-tech text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.22em] text-[#0284C7]">
-                Gallery
-              </p>
-              <h2 className="mt-1 text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[#062838] leading-tight">
-                Our Gallery
-              </h2>
-            </div>
+            <SectionHeading title="Our Gallery" />
 
             <Link
               href="/gallery"

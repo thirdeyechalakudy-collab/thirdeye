@@ -6,8 +6,8 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
-import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
+import SectionHeading from "@/components/ui/SectionHeading";
 import { RollingText } from "@/components/ui/RollingLink";
 import { SITE_CONFIG } from "@/lib/site-config";
 
@@ -28,16 +28,11 @@ export default function FeaturedProducts() {
   return (
     <section
       id="products"
-      className="py-14 sm:py-20 lg:py-24 bg-[#F4F8FB] border-b border-[#E2ECF2] overflow-x-clip"
+      className="pt-8 sm:py-14 lg:py-20 bg-white overflow-x-clip"
     >
-      <div className="container mx-auto px-3 sm:px-6 lg:px-8">
-        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
-          <SectionHeading
-            eyebrow="PRODUCTS"
-            title="Featured Products"
-            align="left"
-            className="mb-0"
-          />
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-10">
+          <SectionHeading title="Featured Products" />
 
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <button
@@ -91,7 +86,7 @@ export default function FeaturedProducts() {
               <SwiperSlide key={product.slug} className="!h-auto flex">
                 <Link
                   href={`/products/${product.slug}`}
-                  className="group w-full h-full rounded-xl bg-white border border-[#DCE7EE] overflow-hidden hover:border-[#0CB8F6] hover:shadow-md transition-all duration-300 flex flex-col"
+                  className="group w-full h-full rounded-xl bg-white border border-[#DCE7EE] overflow-hidden hover:border-[#0CB8F6] hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#062838] border-b border-[#E2ECF2] shrink-0">
                     <img

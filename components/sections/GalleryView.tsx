@@ -43,10 +43,10 @@ export default function GalleryView() {
   }, [activeTab]);
 
   return (
-    <section className="py-12 sm:py-16 bg-white">
-      <div className="container mx-auto px-3 sm:px-6 lg:px-8">
+    <section className="py-8 sm:py-14 lg:py-20 bg-white">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Filter Bar (Horizontal Scroll Without Line Wrapping) */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4 mb-7 sm:mb-9">
+        <div className="mb-7 sm:mb-9">
           <div className="flex items-center gap-2 overflow-x-auto flex-nowrap pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {FILTER_TABS.map((tab) => {
               const active = activeTab === tab;
@@ -68,10 +68,6 @@ export default function GalleryView() {
               );
             })}
           </div>
-
-          <span className="font-mono-tech text-[11px] font-medium text-[#64748B] shrink-0">
-            {items.length} installation{items.length === 1 ? "" : "s"}
-          </span>
         </div>
 
         {/* Fancybox Media Grid */}

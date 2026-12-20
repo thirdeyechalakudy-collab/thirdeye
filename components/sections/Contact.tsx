@@ -43,8 +43,8 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-12 sm:py-16 lg:py-20 bg-white">
-      <div className="container mx-auto px-3 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+    <section id="contact" className="py-8 sm:py-14 lg:py-20 bg-white">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
           {/* Left: Clean White Professional Contact Cards (Flex 2-up layout) */}
           <Reveal className="lg:col-span-5">
@@ -53,9 +53,7 @@ export default function Contact() {
                 <span className="font-mono-tech text-[11px] font-medium uppercase tracking-[0.2em] text-[#0284C7]">
                   Chalakudy Office
                 </span>
-                <h2 className="text-[24px] sm:text-2xl font-semibold text-[#062838] mt-1 tracking-tight">
-                  Speak With {SITE_CONFIG.proprietor}
-                </h2>
+                
               </div>
 
               <div className="flex flex-col gap-3">

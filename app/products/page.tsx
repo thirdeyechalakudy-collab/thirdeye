@@ -19,7 +19,7 @@ export default function ProductsPage() {
         <PageBreadcrumb
           title="Security & Automation Products"
           subtitle="Field-proven cameras, Foxtek gate drives, Panasonic intercoms, and solar systems supplied and supported in Chalakudy."
-          image="/images/10.webp"
+          image="/images/35.webp"
           items={[{ label: "Home", href: "/" }, { label: "Products" }]}
         />
         <ProductsCatalog />

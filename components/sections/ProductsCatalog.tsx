@@ -9,15 +9,11 @@ import { SITE_CONFIG } from "@/lib/site-config";
 
 const CATEGORIES = [
   "All",
-  "CCTV Cameras",
-  "Gate Automation",
-  "Smart Access",
-  "Solar & Power",
-] as const;
+  ...Array.from(new Set(SITE_CONFIG.products.map((p) => p.category))),
+];
 
 export default function ProductsCatalog() {
-  const [activeCategory, setActiveCategory] =
-    useState<(typeof CATEGORIES)[number]>("All");
+  const [activeCategory, setActiveCategory] = useState<string>("All");
 
   const filtered =
     activeCategory === "All"
@@ -25,7 +21,7 @@ export default function ProductsCatalog() {
       : SITE_CONFIG.products.filter((p) => p.category === activeCategory);
 
   return (
-    <section className="py-12 sm:py-16 lg:py-20 bg-white">
+    <section className="py-8 sm:py-14 lg:py-20 bg-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2 mb-8 sm:mb-10 overflow-x-auto flex-nowrap pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {CATEGORIES.map((category) => {

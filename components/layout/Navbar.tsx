@@ -9,11 +9,10 @@ import {
   ChevronDown,
   ChevronRight,
   Phone,
-  Mail,
   ArrowUpRight,
 } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faWhatsapp, faInstagram } from "@fortawesome/free-brands-svg-icons";
+import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getGeneralWhatsAppUrl } from "@/lib/whatsapp";
 import RollingLink, { RollingText } from "@/components/ui/RollingLink";
@@ -105,7 +104,7 @@ export default function Navbar() {
         <div
           aria-hidden="true"
           onClick={() => setMobileMenuOpen(false)}
-          className="fixed inset-0 z-40 lg:hidden bg-black/15"
+          className="fixed inset-0 z-40 lg:hidden bg-[#041B27]/35 backdrop-blur-[2px] transition-opacity"
         />
       )}
 
@@ -118,72 +117,16 @@ export default function Navbar() {
         }`}
       >
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          {isTransparentHeroTop && (
-            <div className="pointer-events-auto flex items-center justify-between gap-2 pb-2 sm:pb-2.5 mb-1 sm:mb-2 border-b border-white/15 text-[10px] sm:text-xs text-white">
-              <div className="flex items-center gap-3 lg:gap-5 min-w-0">
-                <a
-                  href={`mailto:${SITE_CONFIG.email}`}
-                  className="group inline-flex items-center gap-1.5 sm:gap-2 text-white/95 hover:text-white transition-colors font-normal min-w-0"
-                >
-                  <span className="w-[18px] h-[18px] sm:w-6.5 sm:h-6.5 rounded-sm bg-transparent border border-white/50 group-hover:border-white group-hover:bg-white/10 text-white flex items-center justify-center shrink-0 transition-colors">
-                    <Mail className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
-                  </span>
-                  <span className="truncate">{SITE_CONFIG.email}</span>
-                </a>
-                <a
-                  href={`tel:${SITE_CONFIG.phoneRaw}`}
-                  className="group hidden lg:inline-flex items-center gap-2 text-white/95 hover:text-white transition-colors font-normal shrink-0"
-                >
-                  <span className="w-6.5 h-6.5 rounded-sm bg-transparent border border-white/50 group-hover:border-white group-hover:bg-white/10 text-white flex items-center justify-center shrink-0 transition-colors">
-                    <Phone className="w-3.5 h-3.5" />
-                  </span>
-                  <span>{SITE_CONFIG.phoneDisplay}</span>
-                </a>
-              </div>
-              <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-                <a
-                  href={getGeneralWhatsAppUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="WhatsApp"
-                  className="w-[18px] h-[18px] sm:w-7 sm:h-7 rounded-sm bg-transparent border border-white/50 hover:border-white hover:bg-white/10 text-white flex items-center justify-center transition-colors"
-                >
-                  <FontAwesomeIcon icon={faWhatsapp} className="text-[9px] sm:text-xs" />
-                </a>
-                <a
-                  href={SITE_CONFIG.instagramUrl || "#"}
-                  target={
-                    SITE_CONFIG.instagramUrl && SITE_CONFIG.instagramUrl !== "#"
-                      ? "_blank"
-                      : undefined
-                  }
-                  rel={
-                    SITE_CONFIG.instagramUrl && SITE_CONFIG.instagramUrl !== "#"
-                      ? "noopener noreferrer"
-                      : undefined
-                  }
-                  aria-label="Instagram"
-                  className="w-[18px] h-[18px] sm:w-7 sm:h-7 rounded-sm bg-transparent border border-white/50 hover:border-white hover:bg-white/10 text-white flex items-center justify-center transition-colors"
-                >
-                  <FontAwesomeIcon icon={faInstagram} className="text-[9px] sm:text-xs" />
-                </a>
-                <a
-                  href={`tel:${SITE_CONFIG.phoneRaw}`}
-                  aria-label="Call Us"
-                  className="w-[18px] h-[18px] sm:w-7 sm:h-7 rounded-sm bg-transparent border border-white/50 hover:border-white hover:bg-white/10 text-white flex items-center justify-center transition-colors"
-                >
-                  <Phone className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5" />
-                </a>
-              </div>
-            </div>
-          )}
+          
 
           <div
             ref={navContainerRef}
-            className={`pointer-events-auto relative rounded-xl border transition-all duration-300 ${
+            className={`pointer-events-auto relative rounded-2xl border transition-all duration-300 ${
               isTransparentHeroTop
                 ? "bg-transparent border-transparent text-white"
-                : "bg-white border-[#E2ECF2] shadow-sm text-[#062838]"
+                : mobileMenuOpen
+                  ? "bg-white border-[#DCE7EE] shadow-2xl text-[#062838]"
+                  : "bg-white border-[#E2ECF2] shadow-sm text-[#062838]"
             }`}
           >
             <div
@@ -447,166 +390,216 @@ export default function Navbar() {
               </div>
             </div>
 
-            {/* Clean Normal Mobile Menu List */}
+            {/* Clean Airy Mobile Menu List */}
             {mobileMenuOpen && (
-              <div className="lg:hidden border-t border-[#E2ECF2] bg-white text-[#062838] rounded-b-xl px-4 py-3 divide-y divide-[#E2ECF2]">
-                <Link
-                  href="/"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`block py-2.5 text-sm transition-colors ${
-                    isActive("/")
-                      ? "font-semibold text-[#0284C7]"
-                      : "font-medium text-[#062838] hover:text-[#0284C7]"
-                  }`}
-                >
-                  Home
-                </Link>
-                <Link
-                  href="/about"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`block py-2.5 text-sm transition-colors ${
-                    isActive("/about")
-                      ? "font-semibold text-[#0284C7]"
-                      : "font-medium text-[#062838] hover:text-[#0284C7]"
-                  }`}
-                >
-                  About Us
-                </Link>
+              <div className="lg:hidden border-t border-[#F1F5F9] bg-white text-[#062838] rounded-b-2xl px-4 sm:px-5 pt-3.5 pb-5 max-h-[78svh] overflow-y-auto">
+                <div className="space-y-1">
+                  <Link
+                    href="/"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center justify-between px-3.5 py-3 rounded-xl text-[15px] transition-colors ${
+                      isActive("/")
+                        ? "bg-[#0CB8F6]/10 font-semibold text-[#0284C7]"
+                        : "font-medium text-[#062838] hover:bg-[#F8FAFC] hover:text-[#0284C7]"
+                    }`}
+                  >
+                    <span>Home</span>
+                    {isActive("/") && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#0284C7]" />
+                    )}
+                  </Link>
 
-                {/* Services Dropdown in Mobile: Division Headings Only */}
-                <div className="py-2.5">
-                  <div className="flex items-center justify-between">
-                    <Link
-                      href="/services"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`text-sm transition-colors ${
+                  <Link
+                    href="/about"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center justify-between px-3.5 py-3 rounded-xl text-[15px] transition-colors ${
+                      isActive("/about")
+                        ? "bg-[#0CB8F6]/10 font-semibold text-[#0284C7]"
+                        : "font-medium text-[#062838] hover:bg-[#F8FAFC] hover:text-[#0284C7]"
+                    }`}
+                  >
+                    <span>About Us</span>
+                    {isActive("/about") && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#0284C7]" />
+                    )}
+                  </Link>
+
+                  {/* Services Dropdown in Mobile: Refined Card Accordion */}
+                  <div>
+                    <div
+                      className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-colors ${
                         isActive("/services")
-                          ? "font-semibold text-[#0284C7]"
-                          : "font-medium text-[#062838] hover:text-[#0284C7]"
+                          ? "bg-[#0CB8F6]/10 text-[#0284C7]"
+                          : "hover:bg-[#F8FAFC]"
                       }`}
                     >
-                      Services
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => setMobileServicesOpen((prev) => !prev)}
-                      aria-label="Toggle services list"
-                      className="p-1 text-[#0284C7] cursor-pointer"
-                    >
-                      <ChevronDown
-                        className={`w-4 h-4 transition-transform ${
-                          mobileServicesOpen ? "rotate-180" : ""
+                      <Link
+                        href="/services"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={`flex-1 py-0.5 text-[15px] transition-colors ${
+                          isActive("/services")
+                            ? "font-semibold text-[#0284C7]"
+                            : "font-medium text-[#062838] hover:text-[#0284C7]"
                         }`}
-                      />
-                    </button>
+                      >
+                        Services
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => setMobileServicesOpen((prev) => !prev)}
+                        aria-expanded={mobileServicesOpen}
+                        aria-label="Toggle services list"
+                        className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+                          mobileServicesOpen
+                            ? "bg-[#0284C7] text-white"
+                            : "bg-[#F4F8FB] text-[#0284C7] hover:bg-[#0CB8F6]/15"
+                        }`}
+                      >
+                        <ChevronDown
+                          className={`w-4 h-4 transition-transform duration-200 ${
+                            mobileServicesOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+                    </div>
+
+                    {mobileServicesOpen && (
+                      <div className="mt-1.5 mb-2 rounded-xl bg-[#F8FAFC] border border-[#E2ECF2] p-2.5 space-y-2">
+                        {SITE_CONFIG.services.map((service, sIdx) => {
+                          const isExpanded =
+                            mobileExpandedServiceSlug === service.slug;
+                          const serviceActive = isActive(
+                            `/services/${service.slug}`
+                          );
+                          return (
+                            <div
+                              key={service.slug}
+                              className="rounded-lg bg-white border border-[#E2ECF2]/80 overflow-hidden"
+                            >
+                              <div className="flex items-center justify-between gap-2 px-3 py-2.5">
+                                <Link
+                                  href={`/services/${service.slug}`}
+                                  onClick={() => setMobileMenuOpen(false)}
+                                  className={`flex-1 flex items-center gap-2.5 text-[13px] font-semibold transition-colors ${
+                                    serviceActive
+                                      ? "text-[#0284C7]"
+                                      : "text-[#062838] hover:text-[#0284C7]"
+                                  }`}
+                                >
+                                  <span className="font-mono-tech text-[10px] text-[#0284C7]/75">
+                                    0{sIdx + 1}
+                                  </span>
+                                  <span>{service.title}</span>
+                                </Link>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setMobileExpandedServiceSlug((prev) =>
+                                      prev === service.slug
+                                        ? null
+                                        : service.slug
+                                    )
+                                  }
+                                  aria-expanded={isExpanded}
+                                  aria-label={`Toggle ${service.title} sub-services`}
+                                  className="w-7 h-7 rounded-md bg-[#F4F8FB] hover:bg-[#0CB8F6]/15 text-[#0284C7] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                                >
+                                  <ChevronDown
+                                    className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                                      isExpanded ? "rotate-180" : ""
+                                    }`}
+                                  />
+                                </button>
+                              </div>
+                              {isExpanded && (
+                                <div className="border-t border-[#F1F5F9] bg-[#FBFDFF] px-3 py-2 space-y-1">
+                                  {service.innerServices.map((inner) => (
+                                    <Link
+                                      key={inner.slug}
+                                      href={`/services/${service.slug}/${inner.slug}`}
+                                      onClick={() => setMobileMenuOpen(false)}
+                                      className={`flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                                        isActive(
+                                          `/services/${service.slug}/${inner.slug}`
+                                        )
+                                          ? "bg-[#0CB8F6]/10 text-[#0284C7] font-semibold"
+                                          : "text-[#475569] hover:bg-white hover:text-[#0284C7]"
+                                      }`}
+                                    >
+                                      <span>{inner.title}</span>
+                                      <ArrowUpRight className="w-3 h-3 text-[#0284C7] shrink-0" />
+                                    </Link>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
 
-                  {mobileServicesOpen && (
-                    <div className="mt-2 pl-3 border-l border-[#DCE7EE] space-y-1.5">
-                      {SITE_CONFIG.services.map((service) => {
-                        const isExpanded =
-                          mobileExpandedServiceSlug === service.slug;
-                        return (
-                          <div key={service.slug}>
-                            <div className="flex items-center justify-between gap-2">
-                              <Link
-                                href={`/services/${service.slug}`}
-                                onClick={() => setMobileMenuOpen(false)}
-                                className={`block py-1 text-xs transition-colors ${
-                                  isActive(`/services/${service.slug}`)
-                                    ? "font-semibold text-[#0284C7]"
-                                    : "font-medium text-[#475569] hover:text-[#0284C7]"
-                                }`}
-                              >
-                                {service.title}
-                              </Link>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setMobileExpandedServiceSlug((prev) =>
-                                    prev === service.slug ? null : service.slug
-                                  )
-                                }
-                                aria-label={`Toggle ${service.title} sub-services`}
-                                className="p-1 text-[#64748B] hover:text-[#0284C7] cursor-pointer"
-                              >
-                                <ChevronDown
-                                  className={`w-3.5 h-3.5 transition-transform ${
-                                    isExpanded ? "rotate-180 text-[#0284C7]" : ""
-                                  }`}
-                                />
-                              </button>
-                            </div>
-                            {isExpanded && (
-                              <div className="mt-1 mb-1.5 pl-3 border-l border-[#E2ECF2] space-y-1">
-                                {service.innerServices.map((inner) => (
-                                  <Link
-                                    key={inner.slug}
-                                    href={`/services/${service.slug}/${inner.slug}`}
-                                    onClick={() => setMobileMenuOpen(false)}
-                                    className="block py-0.5 text-[11px] font-medium text-[#64748B] hover:text-[#0284C7] transition-colors"
-                                  >
-                                    {inner.title}
-                                  </Link>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
+                  <Link
+                    href="/products"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center justify-between px-3.5 py-3 rounded-xl text-[15px] transition-colors ${
+                      isActive("/products")
+                        ? "bg-[#0CB8F6]/10 font-semibold text-[#0284C7]"
+                        : "font-medium text-[#062838] hover:bg-[#F8FAFC] hover:text-[#0284C7]"
+                    }`}
+                  >
+                    <span>Products</span>
+                    {isActive("/products") && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#0284C7]" />
+                    )}
+                  </Link>
+
+                  <Link
+                    href="/gallery"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center justify-between px-3.5 py-3 rounded-xl text-[15px] transition-colors ${
+                      isActive("/gallery")
+                        ? "bg-[#0CB8F6]/10 font-semibold text-[#0284C7]"
+                        : "font-medium text-[#062838] hover:bg-[#F8FAFC] hover:text-[#0284C7]"
+                    }`}
+                  >
+                    <span>Gallery</span>
+                    {isActive("/gallery") && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#0284C7]" />
+                    )}
+                  </Link>
+
+                  <Link
+                    href="/contact"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center justify-between px-3.5 py-3 rounded-xl text-[15px] transition-colors ${
+                      isActive("/contact")
+                        ? "bg-[#0CB8F6]/10 font-semibold text-[#0284C7]"
+                        : "font-medium text-[#062838] hover:bg-[#F8FAFC] hover:text-[#0284C7]"
+                    }`}
+                  >
+                    <span>Contact Us</span>
+                    {isActive("/contact") && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#0284C7]" />
+                    )}
+                  </Link>
                 </div>
 
-                <Link
-                  href="/products"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`block py-2.5 text-sm transition-colors ${
-                    isActive("/products")
-                      ? "font-semibold text-[#0284C7]"
-                      : "font-medium text-[#062838] hover:text-[#0284C7]"
-                  }`}
-                >
-                  Products
-                </Link>
-                <Link
-                  href="/gallery"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`block py-2.5 text-sm transition-colors ${
-                    isActive("/gallery")
-                      ? "font-semibold text-[#0284C7]"
-                      : "font-medium text-[#062838] hover:text-[#0284C7]"
-                  }`}
-                >
-                  Gallery
-                </Link>
-                <Link
-                  href="/contact"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`block py-2.5 text-sm transition-colors ${
-                    isActive("/contact")
-                      ? "font-semibold text-[#0284C7]"
-                      : "font-medium text-[#062838] hover:text-[#0284C7]"
-                  }`}
-                >
-                  Contact Us
-                </Link>
-
-                <div className="pt-3 flex items-center gap-2">
+                <div className="mt-4 pt-4 border-t border-[#F1F5F9] grid grid-cols-2 gap-3">
                   <a
                     href={`tel:${SITE_CONFIG.phoneRaw}`}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-[#DCE7EE] text-xs font-medium text-[#062838]"
+                    className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-[#DCE7EE] bg-[#F8FAFC] hover:border-[#0284C7] text-[13px] font-semibold text-[#062838] transition-colors"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#0284C7]" />
+                    <Phone className="w-4 h-4 text-[#0284C7]" />
                     <span>Call</span>
                   </a>
                   <a
                     href={getGeneralWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#25D366] text-white text-xs font-semibold"
+                    className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white text-[13px] font-semibold shadow-xs transition-colors"
                   >
-                    <FontAwesomeIcon icon={faWhatsapp} className="text-sm" />
+                    <FontAwesomeIcon icon={faWhatsapp} className="text-base" />
                     <span>WhatsApp</span>
                   </a>
                 </div>

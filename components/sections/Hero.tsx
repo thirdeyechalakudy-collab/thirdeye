@@ -44,31 +44,67 @@ function HeroMediaSlot({
   className: string;
   onMediaReady?: () => void;
 }) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [videoReady, setVideoReady] = useState(false);
+
+  const isVideo = resolveIsVideo(asset);
+
   useEffect(() => {
     if (isPlaceholderSrc(asset.src) && onMediaReady) {
       onMediaReady();
     }
   }, [asset.src, onMediaReady]);
 
+  useEffect(() => {
+    if (!isVideo) return;
+    const videoEl = videoRef.current;
+    if (videoEl && videoEl.readyState >= 2) {
+      const id = requestAnimationFrame(() => {
+        setVideoReady(true);
+        onMediaReady?.();
+      });
+      return () => cancelAnimationFrame(id);
+    }
+  }, [isVideo, asset.src, onMediaReady]);
+
   if (isPlaceholderSrc(asset.src)) {
     return <div className={`${className} bg-[#041B27]`} />;
   }
 
-  if (resolveIsVideo(asset)) {
+  if (isVideo) {
+    const handleVideoReady = () => {
+      setVideoReady(true);
+      onMediaReady?.();
+    };
+
     return (
-      <video
-        src={asset.src}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        aria-label={alt}
-        onLoadedMetadata={onMediaReady}
-        onLoadedData={onMediaReady}
-        onCanPlay={onMediaReady}
-        className={className}
-      />
+      <div className={`relative overflow-hidden ${className}`}>
+        {asset.poster && (
+          <img
+            src={asset.poster}
+            alt={alt}
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+        )}
+        <video
+          ref={videoRef}
+          src={asset.src}
+          poster={asset.poster}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-label={alt}
+          onLoadedMetadata={onMediaReady}
+          onLoadedData={handleVideoReady}
+          onCanPlay={handleVideoReady}
+          onPlaying={handleVideoReady}
+          className={`relative z-[1] w-full h-full object-cover object-center transition-opacity duration-300 ${
+            asset.poster && !videoReady ? "opacity-0" : "opacity-100"
+          }`}
+        />
+      </div>
     );
   }
 
@@ -174,7 +210,7 @@ export default function Hero() {
     <section
       ref={sectionRef}
       id="home"
-      className="relative w-full min-h-[520px] h-[90vh] lg:h-screen lg:min-h-[680px] flex items-end overflow-hidden rounded-b-xl lg:rounded-b-none bg-[#041B27] text-white"
+      className="relative w-full min-h-[520px] h-[88svh] lg:h-screen lg:min-h-[680px] flex items-end overflow-hidden rounded-b-xl lg:rounded-b-none bg-[#041B27] text-white"
     >
       {/* Full-Bleed Hero Slider (Exact Video or Image Without Poster Fallback Before Load) */}
       <div className="absolute inset-0 overflow-hidden">
@@ -263,7 +299,7 @@ export default function Hero() {
               <span>{activeSlide.eyebrow}</span>
             </div>
 
-            <h1 className="text-[clamp(2.1rem,8.8vw,3rem)] sm:text-[54px] lg:text-[68px] xl:text-[78px] font-semibold tracking-tight leading-[1.1] text-white">
+            <h1 className="text-[clamp(2.1rem,8.8vw,3rem)] sm:text-[54px] lg:text-[68px] xl:text-[78px] font-semibold tracking-tight leading-[1.3] text-white">
               <SplitText
                 text={activeSlide.headlineLine1}
                 animateOnMount

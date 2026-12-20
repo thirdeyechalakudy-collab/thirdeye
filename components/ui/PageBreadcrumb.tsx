@@ -62,7 +62,7 @@ export default function PageBreadcrumb({
       </div>
 
       {/* Left-Aligned Route Trail (Home / Page) + Title Only */}
-      <div className="container mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <nav
           aria-label="Breadcrumb"
           className="mb-3 sm:mb-4 flex flex-nowrap items-center gap-2 overflow-hidden whitespace-nowrap font-mono-tech text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] text-[#64748B]"
@@ -79,7 +79,7 @@ export default function PageBreadcrumb({
                 }
               >
                 {idx > 0 && (
-                  <span aria-hidden="true" className="text-[#CBD5E1] shrink-0">
+                  <span aria-hidden="true" className="text-[#0284C7] font-semibold shrink-0">
                     /
                   </span>
                 )}
