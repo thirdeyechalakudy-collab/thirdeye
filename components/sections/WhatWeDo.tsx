@@ -101,16 +101,16 @@ export default function WhatWeDo() {
           <div className="lg:col-span-7">
             <SectionHeading title="Why Third Eye" />
 
-            <Reveal delay={60}>
+          
               <p className="mt-4 sm:mt-5 text-xs sm:text-sm lg:text-base text-[#475569] leading-relaxed max-w-xl">
                 Complete sales, neat concealed installation, system configuration, and responsive after-sales service across CCTV surveillance, Foxtek automated gates, smart home panels, VDP intercoms, and rooftop solar systems.
               </p>
-            </Reveal>
+           
 
             {/* 4 Service Highlights (Hidden on Mobile, Staggered Reveal on md+) */}
             <div className="grid grid-cols-2 gap-4 mt-6 sm:mt-8">
               {HIGHLIGHTS.map((item, idx) => (
-                <Reveal key={item.num} delay={idx * 65}>
+                
                   <div className="h-full p-4 rounded-xl bg-[#F8FAFC] border border-[#E2ECF2] hover:border-[#0CB8F6]/60 hover:-translate-y-0.5 transition-all duration-300">
                     <span className="font-mono-tech text-[10px] font-semibold tracking-[0.18em] text-[#0284C7]">
                       {item.num}
@@ -122,13 +122,13 @@ export default function WhatWeDo() {
                       {item.caption}
                     </p>
                   </div>
-                </Reveal>
+              
               ))}
             </div>
           </div>
 
           {/* Right: Dedicated SVG Showcase with Subtle Scroll Parallax */}
-          <Reveal delay={100} className="lg:col-span-5">
+          <div className="lg:col-span-5">
             <div
               ref={frameRef}
               className="relative aspect-[520/380] w-full rounded-xl overflow-hidden border border-[#E2ECF2] bg-[#F8FAFC] shadow-xs"
@@ -141,7 +141,7 @@ export default function WhatWeDo() {
                 style={{ transform: "translate3d(0, 0, 0) scale(1.06)" }}
               />
             </div>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

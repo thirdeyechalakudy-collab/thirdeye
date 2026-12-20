@@ -299,7 +299,7 @@ export default function Hero() {
               <span>{activeSlide.eyebrow}</span>
             </div>
 
-            <h1 className="text-[clamp(2.1rem,8.8vw,3rem)] sm:text-[54px] lg:text-[68px] xl:text-[78px] font-semibold tracking-tight leading-[1.3] text-white">
+            <h1 className="text-[clamp(2.1rem,8.8vw,3rem)] sm:text-[54px] lg:text-[68px] xl:text-[78px] font-semibold tracking-tight leading-[1.2] text-white">
               <SplitText
                 text={activeSlide.headlineLine1}
                 animateOnMount
